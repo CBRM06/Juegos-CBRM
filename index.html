@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>El reto del panetón</title>
+<meta name="claude:search" content="Juego de fiesta en español para parejas con un solo móvil o para todos, cada uno con el suyo. En Sinónimos se describe una palabra, canción o película sin decirla; en Dibujos sale un dibujo y se describe para que la pareja lo adivine. En Trivia todos responden a la vez preguntas con cuatro alternativas, cada uno en su móvil, entrando con un QR o un código. Se eligen los temas con tarjetas. Tiene reloj, puntos y ranking guardado. Se ve como un retablo ayacuchano de colores cuyas puertas se abren. Parecido a Tabú, Password y Catch Phrase.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c3123c;--deep:#8d0828;--ink:#3a0614;--cream:#fff6e3;--sun:#ffc91f;--teal:#0a8f8c}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--red);color:var(--cream);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:14px 16px 32px}
+h1,h2,b.w,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:32px;text-align:center}h2{font-size:26px}p{margin:0}
+button{font:800 17px Nunito,system-ui,sans-serif;min-height:48px;border:0;border-radius:12px;padding:8px 14px;background:var(--deep);color:var(--cream);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.go{background:var(--sun);color:var(--ink);width:100%;font-size:19px;min-height:56px}
+button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.tabs button{padding:8px 4px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.ret{max-width:380px;margin:auto;display:block;width:100%}
+.roof{display:block;width:100%;margin-bottom:-2px}
+.box{position:relative;height:250px;background:var(--teal);border:10px solid var(--cream);border-bottom-width:18px;border-radius:0 0 8px 8px;perspective:900px;color:#fff}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;gap:8px}
+.in b.w{font-size:clamp(30px,9.5vw,42px);overflow-wrap:break-word;max-width:100%}
+.in b.long{font-size:28px}.in b.reb{font:400 44px/1.25 "Lilita One",Impact,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.in b.pic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:62px;line-height:1.15;letter-spacing:4px}.in b.pic[data-n="1"]{font-size:120px}.in b.pic[data-n="2"]{font-size:92px}.in b.pic[data-n="3"]{font-size:72px}
+.in b.xl{font-size:24px}.in b.xxl{font-size:20px;line-height:1.2}
+.in small{font-size:16px}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--sun);transition:transform .45s;backface-visibility:hidden;border:3px solid var(--deep);padding:0;border-radius:0;pointer-events:none}
+.door svg{width:100%;height:100%;display:block}
+.l{left:0;transform-origin:left}.r{right:0;transform-origin:right}
+.open .l{transform:rotateY(-105deg)}.open .r{transform:rotateY(105deg)}
+#hit{position:absolute;inset:0;width:100%;background:none;border-radius:0;z-index:3}
+#hit span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;white-space:nowrap;font-size:16px}
+.open #hit span{background:none;font-size:15px;bottom:4px}
+</style>
+<h1>El reto del panetón</h1>
+<div class="tabs"><button id="t0">Sinónimos</button><button id="t1">Dibujos</button><button id="t2">Trivia</button></div>
+<style>
+#open{width:100%;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:2px solid var(--sun)}
+#open b{color:var(--sun);flex:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.cards button{position:relative;background:var(--cream);color:var(--ink);padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;line-height:1.15;border:3px solid var(--cream)}
+.cards svg{width:44px;height:44px}.cards small{font-size:13px;font-weight:600;margin-top:auto}
+.cards button[aria-pressed=true]{background:var(--sun);border-color:#fff;box-shadow:0 0 0 3px var(--ink)}
+.cards button[aria-pressed=true]::after{content:"";position:absolute;top:8px;right:10px;width:7px;height:13px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(40deg)}
+.cards button:disabled{opacity:.45;cursor:default}
+</style>
+<button id="open"><span id="sel"></span><b>Cambiar</b></button>
+<div id="temas" hidden><h2>Elige los temas</h2><p id="tmsg"></p>
+<div class="cards" id="cards"></div><div class="two"><button id="all">Todos</button><button id="done" style="background:var(--sun);color:var(--ink)">Listo</button></div></div>
+<div class="ret" id="ret">
+<svg class="roof" viewBox="0 0 380 78" aria-hidden="true"><path d="M0 78 190 4 380 78z" fill="#fff6e3"/><path d="M42 70 190 14 338 70z" fill="#0a8f8c"/><circle cx="190" cy="46" r="15" fill="#ffc91f"/><path d="M190 22v48M166 46h48M173 29l34 34M207 29l-34 34" stroke="#ffc91f" stroke-width="4" stroke-linecap="round"/><g fill="#ff6f91"><circle cx="122" cy="58" r="8"/><circle cx="258" cy="58" r="8"/></g><g fill="#fff"><circle cx="122" cy="58" r="3"/><circle cx="258" cy="58" r="3"/><circle cx="94" cy="63" r="3"/><circle cx="286" cy="63" r="3"/></g></svg>
+<div class="box" id="box"><div class="in" aria-live="polite"><small id="cat"></small><b class="w" id="word"></b><small id="tip"></small></div>
+<div class="door l"></div><div class="door r"></div><button id="hit"><span id="hitT">Toca para empezar</span></button></div>
+</div>
+<style>
+section{margin-top:16px;display:grid;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row button{width:56px;font-size:26px;line-height:1}
+.big{font-size:30px;text-align:center}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.nums button{padding:0;font-size:20px}
+.msg{background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 16px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:var(--deep);border-radius:12px;padding:12px;text-align:center;display:grid;gap:8px}
+.team .big{font-size:44px}.team button{background:var(--red)}.team.on{outline:4px solid var(--sun)}#log p{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #c3123c;padding:6px 4px}
+ol{margin:8px 0 0;padding-left:22px}li{margin-bottom:6px}
+.rules{margin-top:28px;border-top:2px dashed #ff8aa3;padding-top:20px}
+</style>
+<style>
+#quiz h2{text-align:center}#qr{background:#fff;border-radius:14px;padding:14px;width:min(260px,100%);margin:auto}#qr svg{display:block;width:100%;height:auto}
+.code{font:400 40px "Lilita One",Impact,sans-serif;text-align:center;letter-spacing:5px;color:var(--sun)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg button{padding:4px}
+#join{display:flex;gap:8px}#quiz input{font:800 18px Nunito,system-ui,sans-serif;min-height:52px;width:100%;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}
+#join button{flex:none}#quiz .err{color:var(--sun);text-align:center}
+.bar{height:12px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.ask{background:var(--teal);border:8px solid var(--cream);border-radius:14px;padding:18px 12px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ask b{font:400 24px/1.2 "Lilita One",Impact,sans-serif}.ask .em.t{font-size:40px;font-family:"Lilita One",Impact,"Apple Color Emoji","Noto Color Emoji",sans-serif}.ask .em{font-size:64px;line-height:1.2}
+.alts{display:grid;gap:8px}.alts button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;background:var(--cream);color:var(--ink);border:4px solid var(--cream);line-height:1.2}
+.alts em{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;background:#c3123c}.alts button:nth-child(2) em{background:#1668d8}.alts button:nth-child(3) em{background:#0b7a4b}.alts button:nth-child(4) em{background:#7a3b1c}
+.alts .mine{border-color:var(--sun);background:#ffe9a3}.alts .yes{background:#1b9a55;border-color:#fff;color:#fff}.alts .no{opacity:.5}.alts .no.mine2{opacity:.85;border-color:var(--ink)}
+.pts{font:400 64px/1 "Lilita One",Impact,sans-serif;text-align:center;color:var(--sun)}
+#rank p{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #c3123c;padding:6px 4px}
+</style>
+<section id="quiz" hidden></section>
+<section id="game">
+<div class="msg" id="ans" hidden style="background:var(--sun)"><small id="ansL"></small><br><b class="w" id="ansW" style="font-size:22px;line-height:1.2"></b><br><b id="ansC"></b><button id="tell" hidden style="width:100%">Ver respuesta</button></div>
+<div class="big" id="clock" role="timer">90</div>
+<p class="msg" id="who"></p>
+<button class="go" id="play"></button>
+<button id="swap">Cambiar de equipo</button>
+<div class="two" id="act" hidden><button id="pass" style="min-height:64px">Paso</button><button id="ok" style="min-height:64px;background:var(--sun);color:var(--ink)">¡Acertaron!</button><button id="ok2" hidden style="grid-column:1/-1;min-height:56px;background:var(--teal)">Lo dijo con la cita: 2 puntos</button></div>
+<button id="fin">Terminar partida</button>
+<button id="again">Reiniciar partida</button>
+<div class="two"><div class="team" id="e0">Equipo Ceviche<div class="big" id="p0"></div><div class="two"><button data-t="0" data-d="-1" aria-label="Quitar punto a Ceviche">−</button><button data-t="0" data-d="1" aria-label="Sumar punto a Ceviche">+</button></div></div>
+<div class="team" id="e1">Equipo Lomito<div class="big" id="p1"></div><div class="two"><button data-t="1" data-d="-1" aria-label="Quitar punto a Lomito">−</button><button data-t="1" data-d="1" aria-label="Sumar punto a Lomito">+</button></div></div></div>
+<div class="team" id="hist"><b>Ranking guardado</b><p id="wins"></p><div id="log"></div></div>
+<button id="zero"></button>
+<div class="rules" id="r0"><h2>Cómo se juega</h2><ol><li>Cada pareja es un equipo: uno da las pistas y el otro adivina. Usen un solo móvil y cambien de papel en cada turno.</li><li>Solo quien da las pistas ve la palabra. La explica hablando, con sinónimos o descripciones, y su pareja adivina.</li><li>No vale decir la palabra, una parte de ella, una de su familia ni su traducción. Si se le escapa, toca Paso.</li><li>En canciones y películas pueden tararear la música, pero no cantar ni decir palabras del título.</li><li>En los versículos, arriba sale un indicio. Léelo y agrega tus propias pistas, sin decir las palabras del versículo, hasta que tu equipo lo diga. Decir el versículo vale 1 punto; decirlo con la cita (libro, capítulo y versículo), 2. El versículo sale en el cuadro amarillo, solo para quien da las pistas: que tu equipo no mire la pantalla. Vale como en la Reina-Valera 1960 o en otra traducción. Texto: Reina-Valera 1909, salvo las cartas que dicen RVR1960.</li><li>Tienen un minuto y medio. Cada ¡Acertaron! suma y guarda el punto solo, y al terminar le toca al otro equipo.</li><li>No hay límite de turnos ni de puntos. Cuando quieran parar, toquen Terminar partida y gana quien tenga más.</li><li>Las cartas acertadas no se repiten hasta terminar la partida. Las que pasan pueden volver a salir más adelante.</li></ol></div>
+<div class="rules" id="r1" hidden><h2>Cómo se juega</h2><ol><li>Cada pareja es un equipo y todos usan un solo móvil. Cambien de papel en cada turno.</li><li>Sale un dibujo y solo lo mira quien da las pistas. Con varios dibujos, juntos forman una sola idea.</li><li>Lo describe hablando y su pareja adivina. No vale decir el nombre, una parte de él ni su traducción. El nombre sale en el cuadro amarillo, para comprobarlo.</li><li>En los jeroglíficos es al revés: enséñale la pantalla a tu pareja. Hay que juntar las letras con el nombre de cada dibujo, como PI + araña = piraña. Vale por cómo suena, y (−A) quiere decir que se quita esa letra.</li><li>Tienen un minuto y medio para acertar todos los que puedan. Cada ¡Acertaron! suma y guarda el punto solo.</li><li>Los puntos cuentan junto con los de Sinónimos. Jueguen hasta que quieran y toquen Terminar partida para ver quién ganó.</li></ol></div>
+</section>
+</main>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>{
+const $=i=>document.getElementById(i);
+const M={
+"En la casa":"Sacacorchos|Enchufe|Trapeador|Colador|Rallador|Abrelatas|Destornillador|Taladro|Bisagra|Cerradura|Persiana|Chimenea|Extintor|Termostato|Aspiradora|Tendedero|Perchero|Mosquitero|Balanza|Batidora|Molde de torta|Cubo de hielo|Desagüe|Gotera|Telaraña|Polvo|Caja fuerte|Alarma|Control remoto|Papel higiénico|Cortaúñas|Hilo dental|Secadora de pelo|Bolsa de basura|Pegamento|Cinta adhesiva|Interruptor|Alcancía|Manguera|Buzón|Tabla de picar|Olla a presión|Freidora de aire|Lavavajillas|Cafetera|Tetera|Cucharón|Espátula|Pelador|Embudo|Rodillo de cocina|Papel aluminio|Guantes de cocina|Esponja|Detergente|Lejía|Suavizante|Recogedor|Plumero|Tabla de planchar|Canasta de ropa|Pinza de ropa|Cortina de baño|Desatorador|Jabonera|Edredón|Mesa de noche|Despertador|Lámpara|Portarretrato|Florero|Estantería|Felpudo|Mirilla|Router|Extensión eléctrica|Linterna|Caja de herramientas|Botiquín|Mecedora",
+"Comidas":"Paella|Tortilla de patatas|Gazpacho|Croquetas|Jamón serrano|Lasaña|Espaguetis a la carbonara|Ravioles|Ñoquis|Risotto|Pizza hawaiana|Sushi|Ramen|Rollitos primavera|Arroz frito|Curry|Kebab|Falafel|Hummus|Tacos|Burrito|Guacamole|Nachos|Quesadilla|Ceviche|Empanada|Asado|Hamburguesa con queso|Perro caliente|Alitas de pollo|Papas fritas|Puré de papas|Aros de cebolla|Costillas a la barbacoa|Albóndigas|Milanesa|Estofado|Brocheta|Pollo al horno|Pavo relleno|Pescado frito|Salmón ahumado|Langosta|Calamares|Sopa de pollo|Crema de champiñones|Ensalada César|Ensalada rusa|Huevos revueltos|Huevo frito|Omelette|Sándwich de jamón y queso|Pan con ajo|Croissant|Cereal con leche|Avena|Palomitas de maíz|Fondue de queso|Caviar|Queso azul|Batido de fresa|Limonada|Chocolate caliente|Champán|Comida recalentada",
+"Personas y oficios":"Cirujano|Psicólogo|Notario|Traductor|Guardaespaldas|Espía|Rehén|Testigo|Sospechoso|Heredero|Huérfano|Vegetariano|Chismoso|Tacaño|Mentiroso|Sonámbulo|Zurdo|Coleccionista|Domador|Trapecista|Ventrílocuo|Titiritero|Director de orquesta|Doble de riesgo|Salvavidas|Paracaidista|Buzo|Minero|Relojero|Sastre|Cerrajero|Repartidor|Aduanero|Contador|Vidente|Vampiro|Pirata",
+"Lugares":"Laberinto|Oasis|Acantilado|Glaciar|Catarata|Pantano|Península|Frontera|Aduana|Embajada|Observatorio|Acuario|Planetario|Invernadero|Lavandería|Notaría|Imprenta|Mina de oro|Faro|Muelle|Submarino|Trinchera|Pirámide|Ruinas|Convento|Palacio|Calabozo|Orfanato|Funeraria|Sala de espera|Quirófano|Camerino|Vestuario|Estación espacial|Triángulo de las Bermudas|Polo Norte|Paraíso|Callejón sin salida|Casa embrujada",
+"Animales":"Camaleón|Erizo|Puercoespín|Medusa|Caballito de mar|Pez globo|Piraña|Orca|Morsa|Nutria|Castor|Mapache|Perezoso|Oso hormiguero|Armadillo|Ornitorrinco|Koala|Suricata|Hiena|Pantera|Gorila|Buitre|Halcón|Colibrí|Flamenco|Avestruz|Cisne|Cuervo|Escorpión|Luciérnaga|Libélula|Grillo|Avispa|Polilla|Garrapata|Sanguijuela|Mamut|Unicornio|Dragón|Fósil",
+"Ropa y cosas":"Tirantes|Corbata de lazo|Chaleco antibalas|Disfraz|Antifaz|Uniforme|Delantal|Tacones|Cordones|Cremallera|Alfiler|Dedal|Lentes de contacto|Bastón|Muletas|Silla de ruedas|Paracaídas|Brújula|Telescopio|Microscopio|Lupa|Imán|Reloj de arena|Megáfono|Micrófono|Batuta|Acordeón|Arpa|Gaita|Castañuelas|Rompecabezas|Crucigrama|Dominó|Bumerán|Marioneta|Bola de cristal|Pasaporte|Código de barras|Fuegos artificiales|Cápsula del tiempo",
+"Cosas de siempre":"Herencia|Hipoteca|Soborno|Chantaje|Coartada|Venganza|Traición|Infidelidad|Nostalgia|Orgullo|Envidia|Paciencia|Terquedad|Vergüenza ajena|Amor a primera vista|Amor platónico|Despedida de soltero|Aniversario|Jubilación|Huelga|Mudanza|Insomnio|Vértigo|Déjà vu|Intuición|Superstición|Mala suerte|Promesa|Apuesta|Empate|Tiempo extra|Jaque mate|Trabalenguas|Sarcasmo|Indirecta|Excusa|Malentendido|Silencio incómodo|Segunda oportunidad",
+"Cuerpo y naturaleza":"Esqueleto|Columna vertebral|Pulmón|Hígado|Riñón|Muela del juicio|Paladar|Cuerdas vocales|Huella digital|Cicatriz|Tatuaje|Peca|Moretón|Ampolla|Calambre|Escalofrío|Piel de gallina|Parpadeo|Saliva|Talón de Aquiles|Eclipse|Aurora boreal|Avalancha|Tsunami|Tornado|Marea|Remolino|Espejismo|Arena movediza|Niebla|Granizo|Rocío|Relámpago|Estrella fugaz|Agujero negro|Gravedad|Amanecer|Lava|Diamante|Petróleo",
+"Canciones":"Despacito~Luis Fonsi|Macarena~Los del Río|Aserejé~Las Ketchup|Bamboleo~Gipsy Kings|La Bamba~Ritchie Valens|Guantanamera~Clásica cubana|Bésame mucho~Bolero clásico|Waka Waka~Shakira|La camisa negra~Juanes|Gasolina~Daddy Yankee|Danza Kuduro~Don Omar|Ai se eu te pego~Michel Teló|Lambada~Kaoma|Bailando~Enrique Iglesias|Vivir mi vida~Marc Anthony|Feliz Navidad~José Feliciano|Noche de paz~Villancico|Cumpleaños feliz~La de los cumpleaños|Suerte~Shakira|La tortura~Shakira|Ojos así~Shakira|La cucaracha~Tradicional mexicana|Cielito lindo~Tradicional mexicana|El rey~Vicente Fernández|Volver, volver~Vicente Fernández|Querida~Juan Gabriel|Eres tú~Mocedades|Porque te vas~Jeanette|Corazón partío~Alejandro Sanz|Hijo de la luna~Mecano|Me gustas tú~Manu Chao|Clandestino~Manu Chao|Obsesión~Aventura|Propuesta indecente~Romeo Santos|Pedro Navaja~Rubén Blades|La vida es un carnaval~Celia Cruz|Color esperanza~Diego Torres|De música ligera~Soda Stereo|Rayando el sol~Maná|Oye mi amor~Maná|La flaca~Jarabe de Palo|Amor prohibido~Selena|Bidi bidi bom bom~Selena|Gracias a la vida~Violeta Parra|Quizás, quizás, quizás~Bolero clásico|Mi gente~J Balvin|Tusa~Karol G|La bicicleta~Carlos Vives y Shakira|Súbeme la radio~Enrique Iglesias|Duele el corazón~Enrique Iglesias|El perdón~Nicky Jam|Burbujas de amor~Juan Luis Guerra|Ojalá que llueva café~Juan Luis Guerra|La copa de la vida~Ricky Martin|María~Ricky Martin|Suavemente~Elvis Crespo|Échame la culpa~Luis Fonsi|Oye cómo va~Santana",
+"Películas":"Titanic|Mi pobre angelito~Home Alone|El Rey León~The Lion King|Volver al futuro~Back to the Future|Rocky|Karate Kid|Jurassic Park|Shrek|El Grinch~The Grinch|La máscara~The Mask|Tiburón (película)~Jaws|Matrix|Coco (película)~Pixar, Día de Muertos|El exorcista~The Exorcist|Rápidos y furiosos~Fast & Furious|Buscando a Nemo~Finding Nemo|Toy Story|Gladiador~Gladiator|Los cazafantasmas~Ghostbusters|Avatar|Terminator|El Hombre Araña~Spider-Man|Superman|Batman|La Sirenita~The Little Mermaid|King Kong|Frozen|Piratas del Caribe~Pirates of the Caribbean|Harry Potter|Drácula|La momia~The Mummy|Ghost, la sombra del amor~Ghost|El Padrino~The Godfather|La guerra de las galaxias~Star Wars|El Señor de los Anillos~The Lord of the Rings|Indiana Jones|E.T., el extraterrestre~E.T.|Forrest Gump|Mujer bonita~Pretty Woman|Dirty Dancing|Vaselina~Grease|La novicia rebelde~The Sound of Music|Duro de matar~Die Hard|Misión imposible~Mission: Impossible|James Bond|La Bella y la Bestia~Beauty and the Beast|Aladdín~Aladdin|Blancanieves~Snow White|La Cenicienta~Cinderella|Pinocho~Pinocchio|Bambi|Dumbo|Minions|Kung Fu Panda|Madagascar|La era de hielo~Ice Age|Ratatouille|Monsters, Inc.|Barbie|Oppenheimer|Guasón~Joker|El silencio de los inocentes~The Silence of the Lambs|Psicosis~Psycho|El resplandor~The Shining|La lista de Schindler~Schindler's List|La vida es bella~Life Is Beautiful|El diablo viste a la moda~The Devil Wears Prada|Mamma Mia! (película)~Musical con canciones de ABBA|Náufrago~Cast Away|La Pasión de Cristo~The Passion of the Christ|Charlie y la fábrica de chocolate~Charlie and the Chocolate Factory",
+"Postres":"Churros|Tiramisú|Panqueques|Waffles|Tarta de manzana|Tarta de queso|Brownie|Flan|Merengue|Mousse de chocolate|Helado de vainilla|Algodón de azúcar|Dona|Galletas de jengibre|Pastel de cumpleaños|Arroz con leche|Tres leches|Alfajor|Dulce de leche|Crema catalana|Crepes|Macarons|Profiteroles|Éclair|Selva negra|Pastel de zanahoria|Bizcocho|Magdalena|Cupcake|Trufa de chocolate|Bombón|Turrón|Mazapán|Malvavisco|Gelatina|Natillas|Pudín|Sorbete de limón|Banana split|Manzana acaramelada|Ensalada de frutas|Baklava|Strudel|Panna cotta|Roscón de Reyes|Galletas con chispas de chocolate|Chupetín",
+"Geografía":"Amazonas|Nilo|Himalaya|Monte Everest|Andes|Alpes|Sahara|Antártida|Mar Muerto|Mediterráneo|Caribe|Océano Pacífico|Cataratas del Niágara|Canal de Panamá|Estrecho de Gibraltar|Islas Galápagos|Isla de Pascua|Hawái|Islandia|Groenlandia|Australia|Japón|Egipto|Brasil|México|Italia|Rusia|India|Turquía|Vaticano|Venecia|París|Nueva York|Barcelona|Río de Janeiro|Machu Picchu|Vesubio|Siberia|Línea ecuatorial|Continente|Capital|Hemisferio|Archipiélago",
+"Cultura general":"Mona Lisa|Torre Eiffel|Estatua de la Libertad|Muralla China|Coliseo romano|Torre de Pisa|Taj Mahal|Cristo Redentor|Caballo de Troya|Don Quijote|Romeo y Julieta|Cleopatra|Tutankamón|Napoleón|Cristóbal Colón|Albert Einstein|Leonardo da Vinci|Mozart|Pablo Picasso|Frida Kahlo|Sherlock Holmes|Robin Hood|Hércules|Zeus|Cupido|Minotauro|Juegos Olímpicos|Copa del Mundo|Premio Nobel|Premio Óscar|Naciones Unidas|Revolución francesa|Imperio romano|Edad Media|Muro de Berlín|Llegada a la Luna|Big Bang|Teoría de la evolución|Tabla periódica|Sistema solar|Penicilina|Imprenta de Gutenberg|Código morse|Jeroglífico|Números romanos|Alfabeto|Inteligencia artificial|Democracia|Horóscopo",
+"Frases peruanas":"¡Habla, causa!~Saludo a un amigo|Estoy misio~No tengo dinero|Qué roche~Qué vergüenza|Al toque~Enseguida|Tirar arroz~Ignorar o rechazar a alguien|Estar piña~Tener mala suerte|Estar mosca~Estar atento|Ponte las pilas~Ponle ganas|Bacán~Genial|Chévere~Genial|Jato~Casa|Jamear~Comer|Pata~Amigo|Chamba~Trabajo|Cachuelo~Trabajo pequeño y temporal|Chela~Cerveza|Chibolo~Niño o joven|Tombo~Policía|Choro~Ladrón|Luca~Un sol|Tono~Fiesta|Pituco~Persona de clase alta|Florear~Hablar bonito para convencer|Sacar la vuelta~Ser infiel|Hacerse el loco~Fingir que no sabe nada|Más peruano que la papa~Muy peruano|Barriga llena, corazón contento~Se dice después de comer|¡Asu mare!~Expresión de sorpresa|Yapa~Un poquito más, gratis|Casero~Vendedor o cliente de siempre|Baja en la esquina~Lo que se dice en la combi|Pie derecho, pie derecho~Al bajar de la combi|Achorado~Desafiante|Calato~Desnudo|Chancón~Muy estudioso|Monse~Aburrido o torpe|Pasar piola~No llamar la atención|Ya fue~Ya no importa|Arrugar~Acobardarse|Ni michi~Nada de nada|Un ratito nomás~Solo un momento|Estar con la perseguidora~Paranoia después de beber|Provecho~Se dice al que está comiendo|Estar templado~Estar enamorado|Hacer chancha~Juntar dinero entre todos",
+"La Biblia":"Adán y Eva|Jardín del Edén|El fruto prohibido|La serpiente del Edén|Caín y Abel~Los primeros hermanos|Arca de Noé|El diluvio|Torre de Babel~Ahí se confundieron los idiomas|Abraham~Padre de Isaac|Sodoma y Gomorra~Ciudades destruidas con fuego|La mujer de Lot~Se volvió estatua de sal|La escalera de Jacob~La soñó y llegaba al cielo|José el soñador~Sus hermanos lo vendieron|Moisés|La zarza ardiente~Dios habló desde ahí a Moisés|Las diez plagas~Castigo a Egipto|El mar Rojo~Se abrió en dos|Los diez mandamientos|El becerro de oro~Lo adoraron en el desierto|El maná~Comida que cayó del cielo|Arca de la Alianza~Guardaba las tablas de la ley|Murallas de Jericó~Cayeron al sonar las trompetas|Sansón y Dalila~La fuerza estaba en el pelo|David y Goliat|Rey Salomón~El rey sabio|Jonás y la ballena|Daniel en el foso de los leones|Job~Famoso por su paciencia|Ángel Gabriel~Llevó la noticia a María|Virgen María|San José|Belén|El pesebre|Estrella de Belén|Rey Herodes~Mandó matar a los niños|Juan el Bautista|Río Jordán~Ahí bautizaron a Jesús|Las bodas de Caná~El agua se volvió vino|La multiplicación de los panes|Caminar sobre el agua|El buen samaritano~Ayudó a un herido en el camino|El hijo pródigo~Se fue, gastó todo y volvió|La oveja perdida|Lázaro~Volvió a la vida|Zaqueo~Se subió a un árbol para ver a Jesús|María Magdalena|Los doce apóstoles|San Pedro~Tiene las llaves del cielo|Domingo de Ramos~Entrada en Jerusalén|La Última Cena|Judas Iscariote|Treinta monedas de plata~El precio de la traición|Poncio Pilato~Se lavó las manos|Barrabás~El preso que liberaron|Corona de espinas|El Calvario|La Resurrección|Tomás el incrédulo~Ver para creer|San Pablo~Se cayó camino a Damasco|El Apocalipsis|Los cuatro jinetes~Salen en el último libro|El Génesis~El primer libro|Padre Nuestro|La costilla de Adán~De ahí salió Eva|La paloma con la rama de olivo~Volvió al arca|El arcoíris de Noé~Señal de la promesa|Matusalén~El que vivió 969 años|Sara~Tuvo un hijo muy anciana|El sacrificio de Isaac~Un ángel detuvo a Abraham|Esaú~Cambió su herencia por un plato de lentejas|Rebeca~Esposa de Isaac|Raquel~Jacob trabajó años para casarse con ella|La túnica de colores~Regalo de Jacob a José|Las vacas flacas y las vacas gordas~El sueño del faraón|El faraón|Moisés en la canasta~Lo encontraron en el río|El bastón de Moisés~Se convirtió en serpiente|Plaga de ranas|Plaga de langostas|El monte Sinaí~Ahí se entregaron los mandamientos|La Tierra Prometida~Donde corre leche y miel|Cuarenta años en el desierto|Aarón~Hermano de Moisés|Josué~Reemplazó a Moisés|La burra de Balaam~Un animal que habló|Gedeón~Ganó una batalla con 300 hombres|Rut~Nuera muy fiel a Noemí|Samuel~De niño, Dios lo llamó de noche|Rey Saúl~El primer rey de Israel|La honda de David~Arma con una piedra|El arpa de David~Con ella calmaba al rey|Betsabé~La vieron bañándose desde la terraza|El juicio de Salomón~Dos madres y un solo bebé|La reina de Saba~Visitó a Salomón|El templo de Jerusalén|El profeta Elías~Subió al cielo en un torbellino|El carro de fuego~Apareció cuando se fue Elías|Eliseo~Heredó el manto de Elías|El profeta Isaías|El profeta Jeremías|Nabucodonosor~Rey de Babilonia|El horno de fuego~Tres jóvenes salieron sin quemarse|La reina Ester~Salvó a su pueblo|Los Salmos~Cantos y oraciones|El Señor es mi pastor~Empieza el salmo 23|Los Proverbios~Libro de consejos sabios|El Éxodo~La salida de Egipto|Zacarías~Se quedó mudo|Isabel~Prima de María|La Anunciación~El ángel visita a María|Los pastores de Belén|Oro, incienso y mirra~Tres regalos|La huida a Egipto~Escaparon con el niño|Nazaret~Pueblo de Jesús|El niño perdido en el templo~Sus padres lo buscaron tres días|Las tentaciones en el desierto|La pesca milagrosa~Las redes casi se rompían|El mar de Galilea|Calmar la tempestad~El viento y las olas obedecieron|Pedro se hunde en el agua~Le faltó fe|El ciego Bartimeo~Recuperó la vista|El paralítico bajado por el techo~Lo ayudaron sus amigos|Los diez leprosos~Solo uno dio las gracias|La samaritana~Conversación junto a un pozo|Marta y María~Una trabajaba y la otra escuchaba|Salomé~Bailó para Herodes|La cabeza de Juan el Bautista~La pidieron en una bandeja|La Transfiguración~Su rostro brilló en el monte|El sembrador~Unas semillas cayeron entre piedras|El grano de mostaza~Pequeñito, pero crece mucho|La casa sobre la roca~No se cae con la lluvia|La moneda de la viuda~Dio lo poco que tenía|Las diez vírgenes~Cinco se quedaron sin aceite|El camello y el ojo de la aguja~Sobre los ricos y el cielo|La primera piedra~El que esté libre de pecado|Poner la otra mejilla|Amar al prójimo|Lavar los pies~Jesús lo hizo con sus discípulos|El pan y el vino|El huerto de Getsemaní~Ahí rezó antes de ser arrestado|El beso de Judas|La oreja del soldado~Pedro la cortó|El canto del gallo~Tres negaciones|Simón de Cirene~Ayudó a cargar la cruz|El buen ladrón~Crucificado al lado de Jesús|José de Arimatea~Prestó su tumba|El sepulcro vacío|La Ascensión~Subida al cielo|Pentecostés~Lenguas de fuego|San Esteban~Murió apedreado|Las cartas de San Pablo|San Mateo~Cobraba impuestos|San Juan~El discípulo amado|El Sermón de la Montaña~Las bienaventuranzas|El número de la bestia~666|El Armagedón~La batalla final|El Juicio Final|Satanás|El arcángel Miguel~Venció al dragón",
+"Versículos de la Biblia":"El primer día de todo: Dios hace el universo~En el principio creó Dios los cielos y la tierra (Génesis 1:1, RVR1960)|Dios habla y se acaba la oscuridad~Sea la luz: y fue la luz (Génesis 1:3)|Por qué Dios le dio compañera a Adán~No es bueno que el hombre esté solo (Génesis 2:18)|De qué estamos hechos y cómo terminamos~Pues polvo eres, y al polvo volverás (Génesis 3:19, RVR1960)|El mandamiento sobre los papás~Honra a tu padre y a tu madre (Éxodo 20:12)|El mandamiento contra los ídolos~No tendrás dioses ajenos delante de mí (Éxodo 20:3)|La ley de la venganza: devolver el mismo daño~Ojo por ojo, diente por diente (Éxodo 21:24)|Ánimo para Josué antes de una gran misión~Esfuérzate y sé valiente (Josué 1:6)|Dios promete acompañar a Josué a cualquier parte~No temas ni desmayes, porque Jehová tu Dios será contigo (Josué 1:9)|Job lo perdió todo y no se quejó~Jehová dio, y Jehová quitó (Job 1:21)|El firmamento habla de su creador~Los cielos cuentan la gloria de Dios (Salmo 19:1)|Alguien cuida de mí como a una oveja~Jehová es mi pastor; nada me faltará (Salmo 23:1)|Paso por un lugar oscuro sin asustarme~Aunque ande en valle de sombra de muerte, no temeré mal alguno (Salmo 23:4)|Dios me alumbra y me rescata~Jehová es mi luz y mi salvación (Salmo 27:1)|Dejar mis planes en manos de Dios y tener paciencia~Encomienda a Jehová tu camino, y espera en él (Salmo 37:5)|Dios pide calma y silencio~Estad quietos, y conoced que yo soy Dios (Salmo 46:10)|David pide perdón y quiere ser puro por dentro~Crea en mí, oh Dios, un corazón limpio (Salmo 51:10)|Vivir protegido por Dios, como bajo un techo~El que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente (Salmo 91:1)|Dios tarda en enojarse y perdona mucho~Lento para la ira, y grande en misericordia (Salmo 103:8)|Hoy es un regalo, hay que alegrarse~Este es el día que hizo Jehová: nos gozaremos y alegraremos en él (Salmo 118:24)|La Biblia me alumbra al caminar~Lámpara es a mis pies tu palabra (Salmo 119:105)|Miro hacia arriba, a los cerros, esperando ayuda~Alzaré mis ojos a los montes, de donde vendrá mi socorro (Salmo 121:1)|Para ser sabio, primero hay que respetar a Dios~El principio de la sabiduría es el temor de Jehová (Proverbios 1:7)|Confiar en Dios por completo y no en mi inteligencia~Fíate de Jehová de todo tu corazón (Proverbios 3:5)|Hablar suave calma al que está enojado~La blanda respuesta quita la ira (Proverbios 15:1)|Lo que hace siempre una buena amistad~En todo tiempo ama el amigo (Proverbios 17:17)|Todo en la vida es pasajero y vacío~Vanidad de vanidades, todo vanidad (Eclesiastés 1:2)|Con Dios tienes energía para seguir, como las águilas~Correrán, y no se cansarán (Isaías 40:31)|Los nombres del niño que iba a nacer~Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz (Isaías 9:6)|Dios calma mis miedos porque está a mi lado~No temas, que yo soy contigo (Isaías 41:10)|Llama a Dios y él te contesta~Clama a mí, y te responderé (Jeremías 33:3)|Respuesta de Jesús al diablo cuando tenía hambre~No con solo el pan vivirá el hombre (Mateo 4:4)|Jesús invita a unos hombres con redes a un nuevo trabajo~Venid en pos de mí, y os haré pescadores de hombres (Mateo 4:19)|Premio para los que son puros por dentro~Bienaventurados los de limpio corazón: porque ellos verán a Dios (Mateo 5:8)|Premio para los humildes~Bienaventurados los pobres en espíritu: porque de ellos es el reino de los cielos (Mateo 5:3)|Jesús compara a los discípulos con algo de la cocina~Vosotros sois la sal de la tierra (Mateo 5:13)|Jesús compara a los discípulos con algo que alumbra~Vosotros sois la luz del mundo (Mateo 5:14)|Querer a los que te hacen daño~Amad a vuestros enemigos (Mateo 5:44)|Comienzo de la oración más famosa~Padre nuestro que estás en los cielos, santificado sea tu nombre (Mateo 6:9)|Lo que más valoras muestra lo que amas~Donde estuviere vuestro tesoro, allí estará vuestro corazón (Mateo 6:21)|No se puede tener dos jefes~Ninguno puede servir a dos señores (Mateo 6:24)|Qué debe ir primero en la vida~Buscad primeramente el reino de Dios (Mateo 6:33)|No critiques, o te harán lo mismo~No juzguéis, para que no seáis juzgados (Mateo 7:1)|Insiste: si preguntas y rebuscas, lo tendrás~Pedid, y se os dará; buscad, y hallaréis (Mateo 7:7)|Invitación de Jesús a los que no pueden más del cansancio~Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar (Mateo 11:28)|Jesús le cambia el nombre a un discípulo y habla de construir~Tú eres Pedro, y sobre esta piedra edificaré mi iglesia (Mateo 16:18)|Basta un grupo pequeño para que Jesús esté presente~Donde están dos o tres congregados en mi nombre, allí estoy en medio de ellos (Mateo 18:20)|Sobre el matrimonio: nadie debe separarlo~Lo que Dios juntó, no lo aparte el hombre (Mateo 19:6)|Jesús responde sobre los impuestos y una moneda~Pagad pues a César lo que es de César (Mateo 22:21)|Cómo hay que querer a los demás~Amarás a tu prójimo como a ti mismo (Mateo 22:39)|Todo se acabará, menos lo que dijo Jesús~El cielo y la tierra pasarán, mas mis palabras no pasarán (Mateo 24:35)|Consejo en Getsemaní para no caer~Velad y orad, para que no entréis en tentación (Mateo 26:41)|Última promesa de Jesús: nunca estarán solos~Yo estoy con vosotros todos los días, hasta el fin del mundo (Mateo 28:20)|Lo que logra quien tiene fe~Al que cree todo es posible (Marcos 9:23)|Jesús manda a dar la buena noticia en todas partes~Id por todo el mundo; predicad el evangelio (Marcos 16:15)|Saludo a María~Bendita tú entre las mujeres (Lucas 1:28)|El ángel explica que Dios puede con todo~Ninguna cosa es imposible para Dios (Lucas 1:37)|Lo que cantaron los ángeles cuando nació Jesús~Gloria en las alturas a Dios, y en la tierra paz (Lucas 2:14)|Jesús disculpa a los que lo crucifican~Padre, perdónalos, porque no saben lo que hacen (Lucas 23:34)|Promesa de Jesús al ladrón arrepentido~Hoy estarás conmigo en el paraíso (Lucas 23:43)|Lo último que dijo Jesús antes de morir~Padre, en tus manos encomiendo mi espíritu (Lucas 23:46)|Así empieza el evangelio de Juan~En el principio era el Verbo (Juan 1:1)|El versículo más famoso: Dios entregó lo que más amaba~De tal manera amó Dios al mundo, que ha dado a su Hijo unigénito (Juan 3:16)|Jesús se compara con un alimento~Yo soy el pan de vida (Juan 6:35)|Jesús defiende a una mujer a la que iban a apedrear~El que de vosotros esté sin pecado, sea el primero en arrojar la piedra (Juan 8:7, RVR1960)|Saber lo cierto te quita las cadenas~Y conoceréis la verdad, y la verdad os hará libres (Juan 8:32, RVR1960)|Quien va con Jesús no camina a oscuras~El que me sigue, no andará en tinieblas (Juan 8:12)|Jesús se compara con quien protege a su rebaño~El buen pastor su vida da por las ovejas (Juan 10:11)|Lo que dijo Jesús antes de levantar a Lázaro~Yo soy la resurrección y la vida (Juan 11:25)|La nueva regla de Jesús: quererse~Un mandamiento nuevo os doy: Que os améis unos a otros (Juan 13:34)|Jesús dice tres cosas que él es, y una sirve para viajar~Yo soy el camino, y la verdad, y la vida (Juan 14:6)|Jesús se despide y deja tranquilidad~La paz os dejo, mi paz os doy (Juan 14:27)|Jesús se compara con una planta de uvas y sus ramas~Yo soy la vid, vosotros los pámpanos (Juan 15:5)|Habrá problemas, pero Jesús ya ganó~En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo (Juan 16:33)|Pablo no tiene pena de hablar de su fe~No me avergüenzo del evangelio (Romanos 1:16)|Con Dios de nuestro lado, nadie nos puede ganar~Si Dios por nosotros, ¿quién contra nosotros? (Romanos 8:31)|No respondas con maldad: gánale siendo bueno~Vence con el bien el mal (Romanos 12:21)|Las tres cosas que quedan, y cuál es la más grande~La fe, la esperanza y el amor (1 Corintios 13:13, RVR1960)|Avanzar confiando, aunque no se vea nada~Por fe andamos, no por vista (2 Corintios 5:7)|A Dios le gusta quien da con una sonrisa~Dios ama el dador alegre (2 Corintios 9:7)|Consejo para los niños en casa~Hijos, obedeced en el Señor a vuestros padres (Efesios 6:1)|Estar contento en Dios todo el tiempo~Gozaos en el Señor siempre (Filipenses 4:4)|Me siento capaz de cualquier cosa gracias a Jesús~Todo lo puedo en Cristo que me fortalece (Filipenses 4:13)|Un versículo cortísimo: hablar con Dios sin parar~Orad sin cesar (1 Tesalonicenses 5:17)|Pablo, al final de su vida, se compara con un soldado y un atleta~He peleado la buena batalla, he acabado la carrera (2 Timoteo 4:7)|Jesús no cambia nunca~Jesucristo es el mismo ayer, y hoy, y por los siglos (Hebreos 13:8)|Creer sin hacer nada no sirve~La fe, si no tuviere obras, es muerta (Santiago 2:17)|La definición más corta de Dios~El que no ama, no conoce a Dios; porque Dios es amor (1 Juan 4:8)|Jesús toca y espera que le abran~He aquí, yo estoy a la puerta y llamo (Apocalipsis 3:20)|La primera y la última letra~Yo soy Alpha y Omega, principio y fin (Apocalipsis 22:13)",
+"Jeroglíficos":""};
+// Dibujos: nombre~dibujo
+const PICS={
+"En la casa":"Ducha~🚿|Tina~🛁|Inodoro~🚽|Papel higiénico~🧻|Jabón~🧼|Esponja~🧽|Escoba~🧹|Balde~🪣|Cepillo de dientes~🪥|Espejo~🪞|Cama~🛏️|Sofá~🛋️|Silla~🪑|Puerta~🚪|Ventana~🪟|Llave~🔑|Candado~🔒|Enchufe~🔌|Foco~💡|Linterna~🔦|Vela~🕯️|Martillo~🔨|Destornillador~🪛|Serrucho~🪚|Escalera~🪜|Caja de herramientas~🧰|Extintor~🧯|Canasta de ropa~🧺👕|Despertador~⏰|Televisor~📺|Radio~📻|Cuchillo~🔪|Cuchara~🥄|Palitos chinos~🥢|Tijera~✂️|Clip~📎|Basurero~🗑️|Trampa para ratones~🪤🐭|Maceta~🪴|Paraguas~☂️|Aguja e hilo~🪡🧵|Jarrón~🏺|Buzón~📮|Calendario~📅|Botiquín~💊🩹🧰|Timbre~🔔🚪",
+"Comidas":"Sushi~🍣|Ramen~🍜|Curry~🍛|Tacos~🌮|Burrito~🌯|Pizza hawaiana~🍕🍍|Hamburguesa con queso~🍔🧀|Perro caliente~🌭|Papas fritas~🍟|Espaguetis~🍝|Paella~🥘|Croissant~🥐|Pretzel~🥨|Huevo frito~🍳|Ensalada~🥗|Falafel~🧆|Sándwich~🥪|Tocino~🥓|Palomitas de maíz~🍿|Pierna de pollo~🍗|Camarón frito~🍤|Fondue~🫕|Guacamole~🥑🥣|Brócoli~🥦|Champiñón~🍄|Ajo~🧄|Cebolla~🧅|Ají~🌶️|Choclo~🌽|Piña~🍍|Sandía~🍉|Kiwi~🥝|Coco~🥥|Maní~🥜|Queso~🧀|Champán~🍾|Cóctel~🍹|Vino~🍷|Cerveza~🍺|Pan con ajo~🍞🧄|Sopa de pollo~🍲🐔|Batido de fresa~🍓🥤|Limonada~🍋🥤|Leche con cereal~🥣🥛",
+"Postres":"Helado~🍦|Dona~🍩|Galleta~🍪|Pastel de cumpleaños~🎂|Tajada de torta~🍰|Cupcake~🧁|Tarta de manzana~🍎🥧|Chocolate~🍫|Caramelo~🍬|Chupetín~🍭|Flan~🍮|Miel~🍯|Raspadilla~🍧|Panqueques~🥞|Waffles~🧇|Banana split~🍌🍨|Manzana acaramelada~🍎🍭|Fresas con chocolate~🍓🍫|Arroz con leche~🍚🥛|Pastel de zanahoria~🥕🍰|Tarta de queso~🧀🍰|Galletas de Navidad~🎄🍪|Café con helado~☕🍨|Sorbete de limón~🍋🍧|Ensalada de frutas~🍇🍓🍌🥣",
+"Personas y oficios":"Bombero~👨‍🚒|Astronauta~👨‍🚀|Cocinero~👨‍🍳|Juez~👨‍⚖️|Profesora~👩‍🏫|Pintor~👨‍🎨|Piloto~👨‍✈️|Agricultor~👨‍🌾|Mecánico~👨‍🔧|Doctora~👩‍⚕️|Cantante~👩‍🎤|Detective~🕵️|Guardia real~💂|Albañil~👷|Policía~👮|Papá Noel~🎅|Príncipe~🤴|Princesa~👸|Novia~👰|Vampiro~🧛|Zombi~🧟|Sirena~🧜‍♀️|Genio~🧞|Mago~🧙|Hada~🧚|Elfo~🧝|Ninja~🥷|Payaso~🤡|Fantasma~👻|Extraterrestre~👽|Superhéroe~🦸|Surfista~🏄|Ciclista~🚴|Escalador~🧗|Malabarista~🤹|Nadador~🏊|Bailarina de flamenco~💃|Buzo~🤿|Levantador de pesas~🏋️|Jinete~🏇|Esquiador~⛷️|Embarazada~🤰|Abuela~👵|Pirata~🏴‍☠️🧔|Sonámbulo~😴🚶|Espía~🕵️🤫|Millonario~🤑💰",
+"Lugares":"Castillo~🏰|Volcán~🌋|Isla desierta~🏝️|Desierto~🏜️|Montaña~🏔️|Playa~🏖️|Campamento~🏕️|Hospital~🏥|Banco~🏦|Hotel~🏨|Colegio~🏫|Fábrica~🏭|Iglesia~⛪|Estadio~🏟️|Casa embrujada~🏚️👻|Circo~🎪|Rueda de la fortuna~🎡|Montaña rusa~🎢|Carrusel~🎠|Parada de bus~🚏|Gasolinera~⛽|Cementerio~🪦|Museo~🏛️🖼️|Obra en construcción~🏗️|Puente~🌉|Fuente~⛲|Cine~🎬🍿|Aeropuerto~✈️🧳|Zoológico~🦁🦒🎟️|Farmacia~💊🏪|Peluquería~💈|Casino~🎰|Biblioteca~📚🤫|Boliche~🎳|Estación de tren~🚉|Polo Norte~🎅🧊|Panadería~🥖🏪|Estación espacial~🛰️👨‍🚀",
+"Animales":"Erizo~🦔|Murciélago~🦇|Pulpo~🐙|Cangrejo~🦀|Langosta~🦞|Calamar~🦑|Pez globo~🐡|Tiburón~🦈|Ballena~🐳|Delfín~🐬|Cocodrilo~🐊|Dinosaurio~🦕|Canguro~🦘|Perezoso~🦥|Nutria~🦦|Zorrillo~🦨|Mapache~🦝|Hipopótamo~🦛|Rinoceronte~🦏|Camello~🐪|Llama~🦙|Jirafa~🦒|Cebra~🦓|Gorila~🦍|Orangután~🦧|Elefante~🐘|Flamenco~🦩|Pavo real~🦚|Loro~🦜|Cisne~🦢|Búho~🦉|Águila~🦅|Pingüino~🐧|Escorpión~🦂|Araña~🕷️|Mariposa~🦋|Abeja~🐝|Mosquito~🦟|Caracol~🐌|Hormiga~🐜|Grillo~🦗|Unicornio~🦄|Dragón~🐉|Tortuga~🐢|Koala~🐨|Panda~🐼|Lobo~🐺|Zorro~🦊|Pavo~🦃|Castor~🦫|Foca~🦭",
+"Ropa y cosas":"Camisa y corbata~👔|Vestido~👗|Sombrero de copa~🎩|Gorra~🧢|Guantes~🧤|Medias~🧦|Bufanda~🧣|Kimono~👘|Tacones~👠|Botas~👢|Zapatillas~👟|Anillo~💍|Corona~👑|Lentes de sol~🕶️|Lápiz labial~💄|Mochila~🎒|Maleta~🧳|Monedero~👛|Brújula~🧭|Microscopio~🔬|Telescopio~🔭|Imán~🧲|Lupa~🔍|Reloj de arena~⏳|Guitarra eléctrica~🎸|Trompeta~🎺|Violín~🎻|Saxofón~🎷|Acordeón~🪗|Tambor~🥁|Micrófono~🎤|Dado~🎲|Rompecabezas~🧩|Cometa~🪁|Bumerán~🪃|Arco y flecha~🏹|Paracaídas~🪂|Globo~🎈|Regalo~🎁|Piñata~🪅|Bola de cristal~🔮|Silla de ruedas~🦽|Cohete~🚀|Helicóptero~🚁|Ambulancia~🚑|Tractor~🚜|Velero~⛵|Ancla~⚓|Semáforo~🚦|Robot~🤖|Pasaporte~🛂📘|Fuegos artificiales~🎆",
+"Cosas de siempre":"Amor a primera vista~👀❤️|Luna de miel~🌙🍯|Mudanza~📦🚚🏠|Insomnio~🛏️👀🐑|Mala suerte~🐈‍⬛🪜|Lluvia de ideas~🧠🌧️💡|Lotería~🎟️🤑|Cita romántica~🕯️🍷❤️|Chisme~🗣️👂|Siesta~😴☀️|Dolor de cabeza~🤕|Selfi~🤳|Resfrío~🤧|Examen~📝😰|Brindis~🥂|Secreto~🤫|Mentira~🤥|Pesadilla~😴👹|Tráfico~🚗🚙🚕😡|Dieta~🥗⚖️|Jubilación~👴🏖️|Despedida~👋😢|Silencio incómodo~😬🤐|Herencia~👴💰👦|El tiempo es oro~⏰🥇|Carnaval~🎭🎉|Vacaciones~🧳🏖️|Amor a distancia~❤️✈️❤️|Boda~💒👰🤵|Matar dos pájaros de un tiro~🐦🐦🪨",
+"Cuerpo y naturaleza":"Calavera~💀|Cerebro~🧠|Corazón~🫀|Pulmones~🫁|Hueso~🦴|Muela~🦷|Oreja~👂|Nariz~👃|Lengua~👅|Ojo~👁️|Huellas~👣|Músculo~💪|Arcoíris~🌈|Tornado~🌪️|Relámpago~⚡|Ola~🌊|Muñeco de nieve~⛄|Meteorito~☄️|Eclipse~🌑☀️|Luna llena~🌕|Estrella fugaz~🌠|Cactus~🌵|Girasol~🌻|Rosa~🌹|Trébol de cuatro hojas~🍀|Palmera~🌴|Fogata~🔥🪵|Copo de nieve~❄️|Telaraña~🕸️|Caracola~🐚|Diamante~💎|Vía Láctea~🌌|Saturno~🪐|Amanecer~🌅|Gota de sangre~🩸|Piel de gallina~🐔✋",
+"Canciones":"La cucaracha~🪳🎶|La camisa negra~👕⚫|La bicicleta~🚲🎶|Noche de paz~🌙🕊️|Feliz Navidad~🎄😀|Cumpleaños feliz~🎂🎶|Burbujas de amor~🐠❤️|Ojalá que llueva café~🌧️☕|Hijo de la luna~👶🌙|Corazón partío~💔|La vida es un carnaval~🎭🎉🎶|De música ligera~🎵🪶|El rey~👑🎤|Gasolina~⛽💃|Rayando el sol~☀️✏️|La copa de la vida~🏆⚽|Bésame mucho~💋💋💋|Bailando~💃🕺|El perdón~🙏😢|Oye cómo va~👂🎶",
+"Películas":"El Rey León~🦁👑|Titanic~🚢🧊💔|Buscando a Nemo~🔍🐠|Tiburón (película~)🦈🏖️😱|Jurassic Park~🦖🏞️|Harry Potter~🧙⚡🦉|El Hombre Araña~🕷️👨|Batman~🦇👨|La Sirenita~🧜‍♀️🦀|La Bella y la Bestia~👸🌹🐻|La Cenicienta~👠🕛🎃|Blancanieves~👸🍎7️⃣|Aladdín~🧞‍♂️🐒🕌|Pinocho~🤥🪵|Dumbo~🐘👂🎪|Bambi~🦌🌲|Frozen~❄️👭⛄|Ratatouille~🐀👨‍🍳|Kung Fu Panda~🐼🥋|Madagascar~🦁🦓🦒🦛|La era de hielo~🧊🦣🐿️|Volver al futuro~🚗⚡⏰|Los cazafantasmas~👻🚫|Piratas del Caribe~🏴‍☠️🚢🏝️|E.T., el extraterrestre~👽🚲🌕|King Kong~🦍🏙️|Rocky~🥊🏆|Karate Kid~🥋👦|Rápidos y furiosos~🏎️💨😡|Gladiador~⚔️🏟️|La momia~🧻🧟🏜️|Mi pobre angelito~👦🏠🎄|El Grinch~💚🎄🎁|El Padrino~🤵🌹🐈|La guerra de las galaxias~🌌⭐⚔️|El Señor de los Anillos~💍🌋🧝|Indiana Jones~🤠🐍🗿|Forrest Gump~🏃🍫🍤|Náufrago~🏝️🏐|Charlie y la fábrica de chocolate~👦🏭🍫|El diablo viste a la moda~😈👠|Toy Story~🤠🧸🚀|Coco (película~)💀🎸|Minions~🍌💛👓|Barbie~👱‍♀️💗👠|Avatar~🔵👽🌳|Matrix~💊🕶️💻|El exorcista~👧😈🙏|Shrek~👹🧅🐴|Terminator~🤖🕶️🏍️|James Bond~🤵🍸",
+"Geografía":"Perú~🇵🇪|España~🇪🇸|Brasil~🇧🇷|Japón~🇯🇵|Italia~🇮🇹|Canadá~🇨🇦|México~🇲🇽|Argentina~🇦🇷|Francia~🇫🇷|Alemania~🇩🇪|Estados Unidos~🇺🇸|Reino Unido~🇬🇧|Suiza~🇨🇭|Turquía~🇹🇷|Corea del Sur~🇰🇷|China~🇨🇳|Australia~🇦🇺🦘|Grecia~🇬🇷|Egipto~🐪🏺☀️|India~🇮🇳|Jamaica~🇯🇲|Colombia~🇨🇴|Chile~🇨🇱|Portugal~🇵🇹|Planeta Tierra~🌍|Mapa~🗺️|Antártida~🐧🧊|Sahara~🐪🏜️|Hawái~🌺🏄🏝️|Amazonas~🌳🐍🏞️|Isla de Pascua~🗿🏝️|París~🗼🥐|Nueva York~🗽🚕|Venecia~🛶🍝",
+"Cultura general":"Estatua de la Libertad~🗽|Caballo de Troya~🪵🐴⚔️|Romeo y Julieta~👦❤️👧☠️|Llegada a la Luna~👨‍🚀🌕🚩|Sistema solar~☀️🪐🌍|Extinción de los dinosaurios~🦕☄️|Cupido~👼🏹❤️|Copa del Mundo~⚽🏆|Premio Óscar~🎬🏆|ADN~🧬|Reciclaje~♻️|Yin y yang~☯️|Ajedrez~♟️|Horóscopo~♈♌♏|Vacuna~💉|Halloween~🎃|Año Nuevo chino~🐉🧧|Robin Hood~🏹🌳💰|Sherlock Holmes~🕵️🔍|Inteligencia artificial~🤖🧠|Cleopatra~👸🐍🏺|La ley de la gravedad~🍎⬇️|Democracia~🗳️|Juegos Olímpicos~🏅🔥|Don Quijote~🐴🗡️💭|Mona Lisa~🖼️👩🙂|Revolución industrial~🏭⚙️🚂",
+"La Biblia":"Arca de Noé~🚢🐘🦒🌧️|Adán y Eva~👨👩🍎🐍|Jonás y la ballena~👨🐳|David y Goliat~👦🪨🗿|Moisés en la canasta~👶🧺🌊|El mar Rojo~🌊🚶🌊|Los diez mandamientos~📜🔟|La Última Cena~🍞🍷🍽️|Torre de Babel~🧱🗼🗣️|Daniel en el foso de los leones~🙏🦁🦁🦁|Sansón y Dalila~💪✂️💇|Estrella de Belén~⭐🐪🐪🐪|El pesebre~👶🐂🐑|Plaga de ranas~🐸🐸🐸|Plaga de langostas~🦗🦗🦗|La zarza ardiente~🌳🔥|El becerro de oro~🐄🥇|La oveja perdida~🐑❓|La multiplicación de los panes~🍞🐟➕|Las bodas de Caná~💒💧🍷|Caminar sobre el agua~🚶🌊|Oro, incienso y mirra~🪙🎁👑👑👑|El canto del gallo~🐓3️⃣|La paloma con la rama de olivo~🕊️🌿|El arcoíris de Noé~🌈🚢|La túnica de colores~🧥🌈|La escalera de Jacob~🪜☁️😇|Murallas de Jericó~🎺🧱|El maná~☁️🍞|El camello y el ojo de la aguja~🐪🪡|La pesca milagrosa~🎣🐟🐟🐟|Lavar los pies~🦶💧|La casa sobre la roca~🏠🪨|El beso de Judas~💋💰|El juicio de Salomón~👑👶👩👩|El buen samaritano~🤕🤝|Las vacas flacas y las vacas gordas~🐄➖🐄➕|Treinta monedas de plata~🪙3️⃣0️⃣|Corona de espinas~👑🌵|El diluvio~🌧️🌊🌍",
+"Jeroglíficos":"Piraña~PI + 🕷️ (−A)|Soldado~☀️ + 🎲|Girasol~GIRA + ☀️|Parasol~PARA + ☀️|Paraguas~PAR + 💧 + S|Telaraña~TEL + 🕷️|Caracol~😀 + 🥬|Aguacate~💧 + CATE|Manopla~✋ + PLA|Pasamanos~PASA + ✋ + S|Camaleón~🛏️ + 🦁|Camarón~🛏️ + RÓN|Amapola~AMAP + 🌊|Consola~CONS + 🌊|Casamiento~🏠 + MIENTO|Casaca~🏠 + CA|Rosario~🌹 + RIO|Limonada~🍋 + 🧚|Ensalada~EN + 🧂 + 🧚|Cascada~CASC + 🧚|Almohada~ALMO + 🧚|Empanada~EM + 🍞 + 🧚|Granada~GRAN + 🧚|Pantalón~🍞 + TALÓN|Pantera~🍞 + TERA|Ratonera~🐭 + ERA|Lunar~🌙 + R|Lunático~🌙 + TICO|Piedra~🦶 + DRA|Pierna~🦶 + RNA|Trabajo~TRAB + 🧄|Abajo~AB + 🧄|Espantapájaros~ESPANTA + 🐦 + S|Famoso~FAM + 🐻|Hermoso~HERM + 🐻|Perezoso~PEREZ + 🐻|Peligroso~PELIGR + 🐻|Chocolate~CHOCOLA + 🍵|Tomate~TOMA + 🍵|Teléfono~🍵 + LÉFONO|Desayuno~DESAY + 1|Estrés~ES + 3|Bizcocho~BIZC + 8|Bronce~BR + 11|Ciencia~100 + CIA|Paciente~PA + 100 + 🍵|Milagro~1000 + AGRO|Familia~FA + 1000 + IA|Salón~🧂 + ÓN|Salmón~🧂 + MÓN|Florero~🌸 + ERO|Coliflor~COLI + 🌸|Vacaciones~🐄 + CIONES|Gallinazo~🐔 + ZO|Zapato~ZA + 🦆|Cloro~C + 🦜|Globo~G + 🐺|Monopatín~🐒 + 🛼|Kimono~KI + 🐒|Napoleón~NAPO + 🦁|Pirata~PI + 🐀|Barata~BA + 🐀|Esperanza~ES + 🍐 + NZA|Operación~O + 🍐 + CIÓN|Temperatura~TEM + 🍐 + TURA|Cocodrilo~🥥 + DRILO|Adivino~ADI + 🍷|Botánica~👢 + NICA|Copacabana~🏆 + CABANA|Llavero~🔑 + RO|Anteojos~ANTE + 👁️ + S|Piojo~PI + 👁️|Cerrojo~CERR + 👁️|Bocadillo~👄 + DILLO|Desembocadura~DESEM + 👄 + DURA|Pendiente~PEN + 🦷|Ingrediente~INGRE + 🦷|Mapache~🗺️ + CHE|Solución~☀️ + UCIÓN"};
+const REB="Jeroglíficos";
+let told=false;
+const T=["Ceviche","Lomito"],TIME=90000,pts=n=>n+(n===1?" punto":" puntos");
+const VERSE="Versículos de la Biblia";
+const ICON={
+'Jeroglíficos':'<path d="M3 8h24v7q7-3 7 4t-7 4v8H3z" fill="#1668d8"/><path d="M27 23q9 1 9-4 0-4-5-5V8h14v32H20v-9z" fill="#ffc91f" stroke="#3a0614" stroke-width="1"/><text x="8" y="25" font-size="15" font-weight="800" fill="#fff">PI</text>',
+'Versículos de la Biblia':'<path d="M24 11Q14 4 3 8v31q11-4 21 3 10-7 21-3V8q-11-4-21 3z" fill="#7a3b1c"/><path d="M22 14Q14 9 6 11v24q9-2 16 3zM26 14q8-5 16-3v24q-9-2-16 3z" fill="#fff"/><path d="M9 18q5-1 10 2M9 25q5-1 10 2M29 20q5-3 10-2M29 27q5-3 10-2" stroke="#c3123c" stroke-width="2.500" fill="none"/>',
+'En la casa':'<path d="M24 5 4 23h6v19h28V23h6z" fill="#c3123c"/><path d="M19 28h10v14H19z" fill="#fff"/>',
+'Comidas':'<path d="M4 24h40a20 17 0 0 1-40 0z" fill="#0a8f8c"/><path d="M8 24a16 12 0 0 1 32 0z" fill="#e8762c"/><path d="M17 10q4-3 0-7M25 10q4-3 0-7M33 10q4-3 0-7" stroke="#3a0614" stroke-width="2.5" fill="none"/>',
+'Postres':'<path d="M8 22h32l-5 21H13z" fill="#e8467c"/><path d="M6 22q0-9 9-9 2-8 9-8t9 8q9 0 9 9z" fill="#7a3b1c"/><circle cx="24" cy="5" r="4" fill="#c3123c"/>',
+'Personas y oficios':'<circle cx="24" cy="18" r="9" fill="#e0a070"/><path d="M7 44q0-15 17-15t17 15z" fill="#0a8f8c"/><path d="M12 13h24v-3q-2-7-12-7t-12 7z" fill="#c3123c"/>',
+'Lugares':'<path d="M24 45Q8 27 8 18a16 16 0 0 1 32 0q0 9-16 27z" fill="#c3123c"/><circle cx="24" cy="18" r="6" fill="#fff"/>',
+'Animales':'<ellipse cx="24" cy="32" rx="11" ry="9" fill="#7a3b1c"/><g fill="#7a3b1c"><circle cx="9" cy="22" r="5"/><circle cx="18" cy="12" r="5.5"/><circle cx="30" cy="12" r="5.5"/><circle cx="39" cy="22" r="5"/></g>',
+'Ropa y cosas':'<path d="M16 6 3 15l5 9 5-3v22h22V21l5 3 5-9L32 6q-8 7-16 0z" fill="#1668d8"/>',
+'Cosas de siempre':'<path d="M5 7h38v25H22l-10 10V32H5z" fill="#0a8f8c"/><g fill="#fff"><circle cx="15" cy="20" r="3"/><circle cx="24" cy="20" r="3"/><circle cx="33" cy="20" r="3"/></g>',
+'Cuerpo y naturaleza':'<path d="M42 6Q8 4 8 28q0 6 4 10Q38 40 42 6z" fill="#18964a"/><path d="M6 44Q16 26 32 16" stroke="#3a0614" stroke-width="3" fill="none"/>',
+'Canciones':'<path d="M17 9l24-5v28h-5V14l-14 3v20h-5z" fill="#c3123c"/><ellipse cx="15" cy="37" rx="8" ry="6" fill="#c3123c"/><ellipse cx="34" cy="32" rx="8" ry="6" fill="#c3123c"/>',
+'Películas':'<path d="M5 18h38v24H5z" fill="#3a0614"/><path d="M4 11 41 4l1 7L5 18z" fill="#3a0614"/><path d="m12 9.500 5 6 6-1-5-6zM26 7l5 6 6-1-5-6z" fill="#fff"/><path d="m20 24 11 6-11 6z" fill="#fff"/>',
+'Geografía':'<circle cx="24" cy="24" r="19" fill="#1668d8"/><path d="M11 13q9-6 14 0t-3 9-6 9-8-7zM29 24q8-3 11 1t-6 12-5-13z" fill="#18964a"/>',
+'Cultura general':'<path d="M24 5 4 16v4h40v-4zM5 39h38v5H5z" fill="#7a3b1c"/><path d="M9 22h6v15H9zM21 22h6v15h-6zM33 22h6v15h-6z" fill="#e8762c"/>',
+'Frases peruanas':'<path d="M4 9h13v30H4zM31 9h13v30H31z" fill="#d3122f"/><path d="M17 9h14v30H17z" fill="#fff"/>',
+'La Biblia':'<path d="M9 4h31v40H13q-4 0-4-4z" fill="#7a3b1c"/><path d="M13 38h27v3H13z" fill="#fff"/><path d="M23 10h5v6h6v5h-6v11h-5V21h-6v-5h6z" fill="#ffc91f"/>'};
+let empty=false;
+const NODRAW=Object.keys(M).filter(c=>!(c in PICS));
+const deck=()=>S.mode===1?PICS:M;
+// Una palabra acertada en un modo tampoco vuelve en el otro
+const base=x=>x.split("~")[0],taken=()=>new Set(S.used.map(base));
+const flat=o=>Object.entries(o).flatMap(([c,s])=>s.split("|").map(w=>[c,w]));
+const pick=a=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return a[Math.floor(u[0]/4294967296*a.length)]};
+let S={mode:0,p:[0,0],turn:0,w:[0,0],log:[],used:[],cats:[],sel:[],skip:[]};
+try{S={...S,...JSON.parse(localStorage.getItem("impostor")||"{}")}}catch(e){}
+const save=()=>{try{localStorage.setItem("impostor",JSON.stringify(S))}catch(e){}};
+// Temas elegidos: lista vacía quiere decir todos
+S.sel=S.sel.filter(c=>c in M);
+// Los versículos ya acertados con el formato anterior se reconocen por la cita
+{const ref=x=>(x.match(/\((\d? ?[^\d(]+\d+:\d+)/)||[])[1],vs=M[VERSE].split("|");for(const k of["used","skip"])S[k]=S[k].map(u=>!vs.includes(u)&&ref(u)?vs.find(v=>ref(v)===ref(u))||u:u)}
+const topics=()=>Object.keys(M).filter(c=>(!S.sel.length||S.sel.includes(c))&&(S.mode===1?!NODRAW.includes(c):S.mode===2||c!==REB));
+let choosing=false;
+// phase: idle (puertas cerradas), play, done
+let phase="idle",left=TIME,t0=0,hits=0,last=0,card=null,sure=false,ask=0;
+const remain=()=>phase==="play"?left-(Date.now()-t0):left;
+// -1 sigue la partida, 0 o 1 equipo ganador, 2 empate
+const winner=()=>!S.over?-1:S.p[0]===S.p[1]?2:S.p[0]>S.p[1]?0:1;
+const show=(c,w,t)=>{$("cat").textContent=c;$("word").classList.remove("pic","reb");$("word").textContent=w;$("word").classList.toggle("long",w.length>18);$("word").classList.toggle("xl",w.length>36);$("word").classList.toggle("xxl",w.length>64);$("tip").textContent=t};
+const flower=(x,y,r,a)=>`<g transform="translate(${x} ${y})">${[0,60,120,180,240,300].map(d=>`<ellipse rx="${r*.42}" ry="${r*.62}" cy="${-r*.62}" transform="rotate(${d})" fill="${a}"/>`).join("")}<circle r="${r*.36}" fill="#fff6e3"/></g>`;
+const art=`<svg viewBox="0 0 170 222" preserveAspectRatio="xMidYMid slice"><path d="M85 215C70 160 100 120 85 20M85 170q-40-5-50-35M85 140q40-5 50-35M85 85q-35-5-42-30" fill="none" stroke="#0a8f8c" stroke-width="5" stroke-linecap="round"/>${flower(85,48,30,"#c3123c")}${flower(36,120,23,"#e8467c")}${flower(134,96,23,"#0a8f8c")}${flower(52,182,18,"#c3123c")}${flower(122,166,20,"#e8467c")}</svg>`;
+document.querySelectorAll(".door").forEach(d=>d.innerHTML=art);
+const marks=h=>self.Intl&&Intl.Segmenter?[...new Intl.Segmenter("es",{granularity:"grapheme"}).segment(h)].length:3;
+const time=()=>$("clock").textContent=Math.max(0,Math.ceil(remain()/1000));
+function draw(){
+ const on=phase==="play",won=on?-1:winner();
+ [0,1,2].forEach(i=>$("t"+i).setAttribute("aria-pressed",S.mode===i));
+ [0,1].forEach(i=>{$("r"+i).hidden=S.mode!==i;$("p"+i).textContent=S.p[i];$("e"+i).classList.toggle("on",i===S.turn&&won<0)});
+ const none=!topics().length,got=taken();
+ $("temas").hidden=!choosing;$("game").hidden=choosing||S.mode===2;$("quiz").hidden=choosing||S.mode!==2;$("open").hidden=on||choosing||S.mode===2&&!!Q.code;
+ $("sel").textContent=none?(S.mode===0?"Los jeroglíficos salen en Dibujos":"Esos temas no tienen dibujos"):!S.sel.length?"Temas: todos":"Temas: "+topics().join(", ");
+ $("tmsg").textContent=empty?"¡Ya acertaron todas las cartas de esos temas! Elijan otros o terminen la partida para volver a usarlas.":"Toca uno o varios. Si no eliges ninguno, salen todos.";
+ if(choosing)$("cards").innerHTML=Object.keys(M).map(c=>{const w=(deck()[c]||"").split("|"),k=w.filter(x=>!got.has(base(x))).length,no=S.mode===1&&NODRAW.includes(c)||S.mode===0&&c===REB;return`<button data-k="${c}" aria-pressed="${S.sel.includes(c)}"${no?" disabled":""}><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[c]}</svg>${c}<small>${S.mode===2?QB[c].length+" preguntas":no?(c===REB?"Solo Dibujos y Trivia":"Solo Sinónimos"):"Quedan "+k}</small></button>`}).join("");
+ $("ret").hidden=choosing||S.mode===2;$("ans").hidden=true;
+ const shut=phase==="idle"&&won<0;
+ $("box").className="box"+(shut?"":" open");$("hit").hidden=!shut;
+ if(on){
+  const[w,h]=card[1].split("~"),v=card[0]===VERSE,pic=S.mode===1,reb=pic&&card[0]===REB,hide=reb&&!told;
+  show(card[0],pic?h:w,"");$("word").classList.toggle("pic",pic&&!reb);$("word").classList.toggle("reb",reb);if(pic)$("word").dataset.n=Math.min(4,marks(h));
+  $("ans").hidden=!v&&!pic;$("ansL").textContent=hide?"Enséñale la pantalla a tu pareja: ¿qué palabra forman?":reb?"La palabra es":pic?"Es esto: no lo leas":"Este es el versículo: no lo leas";$("tell").hidden=!hide;
+  if(v){const m=h.match(/^(.*) \((.*)\)$/);$("ansW").textContent=m[1];$("ansC").textContent=m[2]}else if(pic){$("ansW").textContent=hide?"":w;$("ansC").textContent=""}
+  $("ok").textContent="¡Acertaron!";if(v)$("ok").textContent="Lo dijo: 1 punto";$("ok2").hidden=!v}
+ else if(won>=0)show("Partida terminada",won===2?"¡Empate!":"¡Ganó "+T[won]+"!",`Ceviche ${S.p[0]}, Lomito ${S.p[1]}`);
+ else if(shut)show("","","");
+ else show("Se acabó el tiempo",pts(hits),"Guardados para el Equipo "+T[last]);
+ 
+ $("who").textContent=won>=0?(won===2?"Terminaron empatados":"Victoria guardada en el ranking"):`${on?"Está jugando":"Le toca a"}: Equipo ${T[S.turn]}`;
+ $("play").hidden=on;$("play").disabled=none&&won<0;$("play").style.opacity=none&&won<0?.5:1;$("play").textContent=won>=0?"Jugar otra partida":"Empezar turno";
+ $("act").hidden=phase!=="play";
+ $("swap").hidden=on||won>=0;$("fin").hidden=on||won>=0||!(S.log.length||S.p[0]||S.p[1]);$("again").hidden=won>=0;
+ $("wins").textContent=`Partidas ganadas: Ceviche ${S.w[0]}, Lomito ${S.w[1]}`;
+ $("log").innerHTML=S.log.length?S.log.slice(-8).reverse().map(([t,h])=>`<p><span>Equipo ${T[t]}</span><span>${pts(h)}</span></p>`).join(""):"Aquí saldrán los puntos de cada turno";
+ $("zero").hidden=on;$("zero").textContent=sure?"¿Borrar todo? Toca otra vez":"Borrar ranking";
+ time();save();seen="";quiz();
+}
+const run=()=>{t0=Date.now();phase="play"};
+const finish=()=>{last=S.turn;S.log.push([last,hits]);S.turn=1-last;left=TIME;phase="done";draw()};
+function next(){
+ // Las acertadas no vuelven hasta terminar la partida; las pasadas sí, pero dejando salir otras antes
+ const tp=topics(),got=taken(),free=flat(deck()).filter(x=>tp.includes(x[0])&&!got.has(base(x[1])));
+ if(!free.length){choosing=true;empty=true;if(phase==="play")finish();else draw();return}
+ const away=free.filter(x=>!S.skip.includes(x[1])),rest=away.length?away:free;
+ // Primero se sortea la categoría, sin repetir las tres últimas; luego la palabra
+ const cats=[...new Set(rest.map(x=>x[0]))],fresh=cats.filter(c=>!S.cats.includes(c)),c=pick(fresh.length?fresh:cats);
+ told=false;card=pick(rest.filter(x=>x[0]===c));S.cats=[...S.cats,c].slice(-3);
+ 
+ if(phase!=="play")run();
+ draw();
+}
+const start=()=>{sure=false;if(S.over){S.over=false;S.p=[0,0];S.log=[];phase="idle";draw();return}if(!topics().length){choosing=true;draw();return}hits=0;left=TIME;next()};
+$("play").onclick=start;$("hit").onclick=start;
+$("open").onclick=()=>{empty=false;choosing=true;draw()};
+$("done").onclick=()=>{choosing=false;empty=false;draw()};
+$("all").onclick=()=>{S.sel=[];draw()};
+$("cards").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.disabled)return;const c=b.dataset.k;S.sel=S.sel.includes(c)?S.sel.filter(x=>x!==c):[...S.sel,c];draw();[...$("cards").children].find(x=>x.dataset.k===c).focus()};
+$("tell").onclick=()=>{told=true;draw()};
+$("pass").onclick=()=>{S.skip=[...S.skip.filter(x=>x!==card[1]),card[1]].slice(-15);next()};
+const good=n=>{hits+=n;S.p[S.turn]+=n;S.used.push(card[1]);S.skip=S.skip.filter(x=>x!==card[1]);next()};
+$("ok").onclick=()=>good(1);$("ok2").onclick=()=>good(2);
+setInterval(()=>{if(phase!=="play")return;if(remain()<=0)finish();else time()},200);
+[0,1,2].forEach(i=>$("t"+i).onclick=()=>{if(S.mode===i)return;if(phase==="play")finish();S.mode=i;phase="idle";draw()});
+$("swap").onclick=()=>{S.turn=1-S.turn;phase="idle";draw()};
+// Reinicia puntos, turno y reloj; conserva victorias y palabras ya usadas
+const calm=()=>{clearTimeout(ask);ask=0;$("again").textContent="Reiniciar partida"};
+$("again").onclick=()=>{if(!ask){$("again").textContent="¿Empezar de nuevo? Toca otra vez";ask=setTimeout(calm,4000);return}
+ calm();phase="idle";left=TIME;hits=0;sure=false;S.over=false;S.p=[0,0];S.log=[];S.turn=0;draw()};
+let bye=0;const stay=()=>{clearTimeout(bye);bye=0;$("fin").textContent="Terminar partida"};
+$("fin").onclick=()=>{if(!bye){$("fin").textContent="¿Terminar ya? Toca otra vez";bye=setTimeout(stay,4000);return}
+ stay();S.over=true;S.used=[];S.skip=[];const w=winner();if(w<2)S.w[w]++;phase="idle";draw()};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(S.over)return;const t=+b.dataset.t;S.p[t]=Math.max(0,S.p[t]+ +b.dataset.d);draw()});
+$("zero").onclick=()=>{if(sure){S.p=[0,0];S.over=false;S.w=[0,0];S.log=[];S.turn=0;phase="idle"}sure=!sure;draw()};
+// ---- Trivia con alternativas: cada móvil calcula la misma partida a partir del código y de la hora ----
+const BANK={
+"En la casa": "¿Qué temperatura se recomienda para la refrigeradora?|4 °C|15 °C|−18 °C|10 °C\n¿Qué temperatura se recomienda para el congelador?|−18 °C|0 °C|−5 °C|4 °C\n¿Qué producto nunca se debe mezclar con lejía?|Amoníaco|Agua fría|Sal|Arena\n¿Qué quita mejor el sarro de un hervidor?|Vinagre|Aceite|Harina|Azúcar\n¿Qué es un LED?|Diodo emisor de luz|Lámpara de doble energía|Luz eléctrica digital|Línea de energía directa\n¿De qué metal suelen ser los cables eléctricos?|Cobre|Plomo|Oro|Estaño\n¿Qué mide el contador de luz?|Kilovatios hora|Litros|Grados|Decibelios\n¿Con qué se fabrica principalmente el vidrio?|Arena|Sal|Cemento|Carbón\n¿Qué herramienta comprueba si un cuadro está recto?|Nivel|Alicate|Lija|Taladro\n¿En qué se mide la potencia de un foco?|Vatios|Litros|Decibelios|Metros\n¿Qué pieza deja que una puerta gire?|Bisagra|Enchufe|Persiana|Felpudo\n¿Cómo se llama el agujerito para ver quién toca la puerta?|Mirilla|Cerradura|Buzón|Bisagra",
+"Comidas": "¿Qué legumbre es la base del hummus?|Garbanzo|Lenteja|Frijol|Arveja\n¿De qué se hace el tofu?|Soya|Leche de vaca|Arroz|Trigo\n¿Cómo se sirve el gazpacho?|Frío|Hirviendo|Al horno|Frito\n¿De qué país es el kimchi?|Corea|Tailandia|Italia|Turquía\n¿Qué hierba lleva el pesto clásico?|Albahaca|Orégano|Menta|Perejil\n¿Cuál es el ingrediente principal del risotto?|Arroz|Pasta|Papa|Maíz\n¿De qué país es la moussaka más famosa?|Grecia|México|Japón|Suecia\n¿Qué especia da el color amarillo a la paella?|Azafrán|Canela|Comino|Pimienta\n¿Qué ingrediente «cocina» el pescado del ceviche?|Limón|Aceite|Sal|Vinagre de manzana\n¿De qué país es el gulash?|Hungría|España|Brasil|India\n¿Con qué se hace la salsa tahini?|Ajonjolí|Maní|Almendra|Girasol\n¿Qué queso se usa en la pizza margarita?|Mozzarella|Roquefort|Gouda|Feta\n¿Qué fruta es la base del guacamole?|Palta (aguacate)|Mango|Tomate verde|Plátano",
+"Postres": "¿Qué bebida lleva el tiramisú?|Café|Té verde|Leche de coco|Limonada\n¿De qué fruto seco se hace el mazapán?|Almendra|Nuez|Maní|Pistacho\n¿Con qué parte del huevo se hace el merengue?|La clara|La yema|La cáscara|El huevo entero\n¿De qué país viene la torta Selva Negra?|Alemania|Francia|Italia|Argentina\n¿Qué harina llevan los macarons franceses?|Almendra|Maíz|Avena|Garbanzo\n¿Qué relleno clásico lleva el alfajor argentino?|Dulce de leche|Mermelada de fresa|Queso crema|Miel\n¿Qué fruta lleva el strudel clásico?|Manzana|Piña|Mango|Uva\n¿De qué país es la panna cotta?|Italia|España|Rusia|Perú\n¿De qué planta viene la vainilla?|Una orquídea|Un cactus|Una rosa|Un pino\n¿Qué lleva encima la crema catalana?|Azúcar quemada|Queso rallado|Chocolate|Merengue\n¿Qué hace crecer un bizcocho en el horno?|Polvo de hornear|Sal|Gelatina|Vinagre\n¿Qué masa finita lleva el baklava?|Masa filo|Masa de pizza|Masa de empanada|Hojas de arroz",
+"Personas y oficios": "¿Qué estudia un ornitólogo?|Las aves|Los insectos|Las rocas|Los huesos\n¿Qué cría un apicultor?|Abejas|Caballos|Peces|Gusanos de seda\n¿Qué fabrica un luthier?|Instrumentos de cuerda|Zapatos|Relojes|Muebles\n¿De qué es experto un sommelier?|Vinos|Quesos|Perfumes|Tés\n¿Qué órgano trata un cardiólogo?|El corazón|El riñón|La piel|El cerebro\n¿Qué hace un cartógrafo?|Mapas|Cartas de amor|Barajas|Menús\n¿Qué colecciona un filatelista?|Estampillas|Monedas|Mariposas|Llaveros\n¿Qué estudia un entomólogo?|Insectos|Estrellas|Idiomas|Volcanes\n¿Qué trata un dermatólogo?|La piel|Los dientes|Los ojos|Los huesos\n¿Qué dirige un director de orquesta con una varita?|A los músicos|A los actores|El tráfico|A los magos\n¿Quién hace trajes a medida?|El sastre|El herrero|El notario|El minero\n¿Qué colecciona un numismático?|Monedas|Estampillas|Libros|Sombreros",
+"Lugares": "¿En qué país está el Taj Mahal?|India|Egipto|Turquía|China\n¿En qué ciudad está el Museo del Louvre?|París|Madrid|Roma|Londres\n¿En qué ciudad está la Sagrada Familia?|Barcelona|Sevilla|Lisboa|Roma\n¿En qué país está Petra?|Jordania|Grecia|Perú|Marruecos\n¿En qué país está Chichén Itzá?|México|Guatemala|Perú|Colombia\n¿En qué ciudad está la Alhambra?|Granada|Córdoba|Toledo|Valencia\n¿En qué país está Angkor Wat?|Camboya|Japón|Nepal|India\n¿En qué ciudad está el edificio Burj Khalifa?|Dubái|Doha|Tokio|Nueva York\n¿En qué ciudad está la Plaza Roja?|Moscú|Pekín|Berlín|Praga\n¿En qué ciudad está el Big Ben?|Londres|Dublín|París|Nueva York\n¿En qué ciudad está el Cristo Redentor?|Río de Janeiro|Lisboa|Lima|Buenos Aires\n¿En qué ciudad están los canales con góndolas?|Venecia|Atenas|Viena|Lima",
+"Animales": "¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Ocho\n¿Cuál es el animal terrestre más rápido?|El guepardo|El león|El caballo|El avestruz\n¿Cuál es el animal más grande del mundo?|La ballena azul|El elefante|El tiburón ballena|La jirafa\n¿Qué mamífero pone huevos?|El ornitorrinco|El canguro|El delfín|El castor\n¿Qué come casi siempre un koala?|Hojas de eucalipto|Bambú|Miel|Peces\n¿Quién lleva a las crías en el caballito de mar?|El macho|La hembra|Los dos|Ninguno\n¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Doce\n¿Cuál es el único mamífero que vuela de verdad?|El murciélago|La ardilla voladora|El koala|El colibrí\n¿Cuántas jorobas tiene un dromedario?|Una|Dos|Tres|Ninguna\n¿Por qué son rosados los flamencos?|Por lo que comen|Por el sol|Por el frío|Nacen así\n¿Cómo se llama la cría del caballo?|Potro|Ternero|Cordero|Cachorro\n¿Cuál es el ave más grande?|El avestruz|El cóndor|El pavo real|El águila\n¿Qué come casi siempre un oso panda?|Bambú|Pescado|Eucalipto|Carne",
+"Ropa y cosas": "¿De qué país viene realmente el sombrero Panamá?|Ecuador|Panamá|Cuba|México\n¿Cuántas teclas tiene un piano normal?|88|66|100|72\n¿Cuántas cuerdas tiene un violín?|Cuatro|Seis|Cinco|Ocho\n¿Cuántas cuerdas tiene una guitarra clásica?|Seis|Cuatro|Ocho|Doce\n¿Qué animal produce la seda?|Un gusano|Una oveja|Una araña doméstica|Una abeja\n¿Cuánto suman las caras opuestas de un dado?|Siete|Seis|Ocho|Diez\n¿Cómo se llama la falda escocesa?|Kilt|Kimono|Sari|Tutú\n¿De qué país es típico el kimono?|Japón|China|Corea|Vietnam\n¿De qué fibra se hacen los jeans?|Algodón|Lana|Seda|Lino puro\n¿Qué señala la aguja de una brújula?|El norte|El este|La hora|La altura\n¿Qué ropa típica usan las mujeres en la India?|Sari|Kilt|Poncho|Kimono",
+"Cosas de siempre": "Más vale pájaro en mano…|que ciento volando|que gato en la cama|que pollo en el horno|que dos en el nido\nOjos que no ven…|corazón que no siente|lentes que hacen falta|boca que no habla|pies que se tropiezan\nCamarón que se duerme…|se lo lleva la corriente|se despierta tarde|termina en ceviche|no paga el pasaje\nEn casa de herrero…|cuchillo de palo|martillo de oro|puerta abierta|olla de barro\nDime con quién andas…|y te diré quién eres|y te diré adónde vas|y llegaré temprano|y no me cuentes más\nPerro que ladra…|no muerde|no duerme|tiene hambre|cuida la casa\nDe tal palo…|tal astilla|tal fogata|tal escoba|tal árbol\nEl que mucho abarca…|poco aprieta|mucho gana|se cansa pronto|todo lo pierde\nNo hay mal que…|por bien no venga|se olvide pronto|dure un día|llegue temprano\nAl mal tiempo…|buena cara|buen paraguas|mejor siesta|poca ropa\nA caballo regalado…|no se le mira el diente|se le da pasto|se le pone nombre|se le busca dueño\n¿Cuántos años son las bodas de oro?|50|25|40|75\n¿Cuántos años son las bodas de plata?|25|10|50|30",
+"Cuerpo y naturaleza": "¿Cuántos huesos tiene un adulto?|206|150|312|98\n¿Cuál es el órgano más grande del cuerpo?|La piel|El hígado|El cerebro|El pulmón\n¿Cuál es el hueso más largo?|El fémur|La tibia|El húmero|La columna\n¿Cuántos dientes tiene un adulto, con las muelas del juicio?|32|28|24|40\n¿Qué órgano produce la insulina?|El páncreas|El hígado|El riñón|El estómago\n¿Cuántas cavidades tiene el corazón?|Cuatro|Dos|Tres|Seis\n¿Qué sangre es donante universal de glóbulos rojos?|O negativo|AB positivo|A positivo|B negativo\n¿Qué gas toman las plantas para la fotosíntesis?|Dióxido de carbono|Oxígeno|Nitrógeno|Helio\n¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|Tierra\n¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|Neptuno|Tierra\n¿Cuál es el mineral natural más duro?|El diamante|El cuarzo|El oro|El yeso\n¿Cuánto tarda la luz del Sol en llegar a la Tierra?|Unos 8 minutos|1 segundo|24 horas|Un año",
+"Geografía": "¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth\n¿Cuál es la capital de Canadá?|Ottawa|Toronto|Vancouver|Montreal\n¿Cuál es la capital de Turquía?|Ankara|Estambul|Esmirna|Antalya\n¿Cuál es la capital de Brasil?|Brasilia|Río de Janeiro|São Paulo|Salvador\n¿Cuál es la capital de Suiza?|Berna|Zúrich|Ginebra|Basilea\n¿Cuál es la capital de Marruecos?|Rabat|Casablanca|Marrakech|Fez\n¿Cuál es la capital de Islandia?|Reikiavik|Oslo|Helsinki|Dublín\n¿Cuál es el país más grande del mundo?|Rusia|China|Canadá|Estados Unidos\n¿Cuál es el país más pequeño del mundo?|Vaticano|Mónaco|San Marino|Malta\n¿Cuál es el océano más grande?|Pacífico|Atlántico|Índico|Ártico\n¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Chile\n¿Qué dos países comparten el lago Titicaca?|Perú y Bolivia|Perú y Chile|Bolivia y Brasil|Ecuador y Perú\n¿Cuál es el río más caudaloso del mundo?|Amazonas|Nilo|Danubio|Misisipi\n¿En qué continente está Egipto?|África|Asia|Europa|Oceanía\n¿A qué país pertenecen las islas Galápagos?|Ecuador|Perú|Chile|Colombia",
+"Cultura general": "¿Quién pintó la Mona Lisa?|Leonardo da Vinci|Miguel Ángel|Rafael|Picasso\n¿Quién pintó «La noche estrellada»?|Van Gogh|Monet|Dalí|Goya\n¿Quién pintó el «Guernica»?|Picasso|Dalí|Miró|Velázquez\n¿Quién escribió «Don Quijote»?|Miguel de Cervantes|Lope de Vega|Shakespeare|García Lorca\n¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez|Mario Vargas Llosa|Isabel Allende|Pablo Neruda\n¿Quién escribió «Romeo y Julieta»?|Shakespeare|Cervantes|Dante|Molière\n¿En qué año llegó el hombre a la Luna?|1969|1959|1975|1981\n¿En qué año cayó el Muro de Berlín?|1989|1979|1991|1961\n¿En qué año se hundió el Titanic?|1912|1898|1925|1936\n¿Cuántas casillas tiene un tablero de ajedrez?|64|49|81|100\n¿Cuántos anillos hay en la bandera olímpica?|Cinco|Cuatro|Seis|Siete\n¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel|Leonardo da Vinci|Botticelli|El Greco\n¿Quién es el dios griego del mar?|Poseidón|Zeus|Hades|Apolo\n¿Qué país ganó el Mundial de fútbol de 2022?|Argentina|Francia|Brasil|Croacia\n¿Qué escritor peruano ganó el Nobel en 2010?|Mario Vargas Llosa|César Vallejo|Julio Ramón Ribeyro|Ciro Alegría"
+};
+const LINK=location.href.split("#")[0],ASK=20000,SHOW=6000,CY=ASK+SHOW,REST=60000,DAY=864e5,SLOT=10000;
+const AB="0123456789abcdefghjkmnpqrstvwxyz",NS=[5,10,15,20],CATS=Object.keys(M);
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,f)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Banco: preguntas escritas más las que salen de las cartas (otras cartas del tema dan las alternativas)
+const QB=(()=>{
+ const o={};
+ for(const c of CATS){
+  const L=o[c]=(BANK[c]||"").split("\n").filter(Boolean).map(l=>{const[q,ok,...bad]=l.split("|");return{c,q,ok,bad}}),w=M[c].split("|").map(x=>x.split("~"));
+  const add=(rows,all)=>rows.forEach(([q,ok,em])=>L.push({c,q,ok,em,bad:[...new Set(all)].filter(x=>x!==ok)}));
+  if(c===REB){const p=PICS[c].split("|").map(x=>x.split("~"));add(p.map(([n,e])=>["¿Qué palabra forman?",n,e]),p.map(x=>x[0]));L.forEach(x=>{const near=x.bad.filter(b=>b[0]===x.ok[0]||b.slice(-2)===x.ok.slice(-2));if(near.length>2)x.bad=near})}
+  else if(PICS[c]){const p=PICS[c].split("|").map(x=>x.split("~")).filter(x=>marks(x[1])>1);if(p.length>7)add(p.map(([n,e])=>["¿Qué es?",n,e]),p.map(x=>x[0]))}
+  if(c==="Canciones"){const a=w.filter(x=>x[1]&&!/tradicional|clásic|villancico|cumpleaños/i.test(x[1]));add(a.map(([n,h])=>[`¿Quién canta «${n}»?`,h]),a.map(x=>x[1]))}
+  if(c==="Frases peruanas")add(w.filter(x=>x[1]).map(([n,h])=>[`¿Qué significa «${n}»?`,h]),w.map(x=>x[1]).filter(Boolean));
+  if(c==="La Biblia"){const a=w.filter(x=>x[1]);add(a.map(([n,h])=>[`¿Quién o qué es? ${h}`,n]),a.map(x=>x[0]))}
+  if(c===VERSE){const a=w.map(([q,h])=>{const m=h.match(/^(.*) \((.*?)(, RVR1960)?\)$/);return[q,m[1],m[2]]});add(a.map(x=>[`¿Qué versículo es? ${x[0]}`,x[1]]),a.map(x=>x[1]));add(a.map(x=>[`«${x[1]}» ¿Dónde está?`,x[2]]),a.map(x=>x[2]))}
+ }
+ return o})();
+let Q={code:"",n:10,wait:2,ans:{},rank:[]};
+try{Q={...Q,...JSON.parse(localStorage.getItem("reto-trivia")||"{}")}}catch(e){}
+const keep=()=>{try{localStorage.setItem("reto-trivia",JSON.stringify(Q))}catch(e){}};
+let G=null,seen="",bad="";
+const encode=(mask,n,slot)=>{let v=(mask*4+n)*8640+slot,t="";for(let i=0;i<7;i++){t=AB[v%32]+t;v=Math.floor(v/32)}return t};
+function open7(code){
+ code=code.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/o/g,"0").replace(/[il]/g,"1");
+ if(code.length!==7||[...code].some(x=>!AB.includes(x)))return null;
+ let v=0;for(const x of code)v=v*32+AB.indexOf(x);
+ const slot=v%8640,k=Math.floor(v/8640),mask=Math.floor(k/4);if(mask<1||mask>=2**CATS.length)return null;
+ const now=Date.now(),d=Math.floor(now/DAY)*DAY+slot*SLOT,start=[d-DAY,d,d+DAY].sort((a,b)=>Math.abs(a-now)-Math.abs(b-now))[0];
+ const cats=CATS.filter((_,i)=>Math.floor(mask/2**i)%2),f=rng((start/SLOT+mask*7919)|0);
+ // Se turnan los temas para que salgan mezclados y no se repita ninguna hasta agotar la lista
+ const rows=shuf(cats,f).map(c=>shuf(QB[c],f)),list=[];
+ for(let i=0;rows.some(x=>i<x.length);i++)for(const x of rows)if(x[i])list.push(x[i]);
+ return{code,start,cats,n:NS[k%4],list,seed:start/SLOT|0};
+}
+const quest=i=>{const q=G.list[i%G.list.length],f=rng(G.seed*31+i);return{...q,opts:shuf([q.ok,...shuf(q.bad,f).slice(0,3)],f)}};
+function where(){
+ const e=Date.now()-G.start,len=G.n*CY,per=len+REST;if(e<0)return{ph:"lobby",left:-e,r:0};
+ const r=Math.floor(e/per),x=e-r*per;if(x>=len)return{ph:"end",left:per-x,r};
+ const k=Math.floor(x/CY),y=x-k*CY;return{ph:y<ASK?"ask":"show",left:y<ASK?ASK-y:CY-y,k,i:r*G.n+k,r};
+}
+const sum=(a,b)=>Object.entries(Q.ans).reduce((t,[i,v])=>+i>=a&&+i<b?t+v[1]:t,0);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==="on"?e.onclick=a.on:x==="cls"?e.className=a.cls:x==="text"?e.textContent=a.text:e.setAttribute(x,a[x]);e.append(...k.filter(Boolean));return e};
+const secs=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function enter(code){const g=open7(code);if(!g){bad="Ese código no es válido. Revísalo.";seen="";quiz();return}G=g;bad="";if(Q.code!==g.code||Q.start!==g.start)Q.ans={};Q.code=g.code;Q.start=g.start;keep();seen="";S.mode=2;choosing=false;draw()}
+const leave=()=>{G=null;Q.code="";Q.ans={};keep();seen="";if(/^#k-/.test(location.hash))try{history.replaceState(null,"","#")}catch(e){}draw()};
+function qr(){
+ const d=el("div",{id:"qr"});try{const q=qrcode(0,"M");q.addData(LINK+"#k-"+G.code);q.make();d.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return null}return d}
+function table(){
+ const nm=el("input",{id:"rn",placeholder:"Nombre",maxlength:"14","aria-label":"Nombre"}),pt=el("input",{id:"rp",placeholder:"Puntos",inputmode:"numeric","aria-label":"Puntos"}),box=el("div",{cls:"team",id:"rank"},el("b",{text:"Tabla de la familia"}));
+ [...Q.rank].sort((a,b)=>b[1]-a[1]).forEach(([n,p],i)=>box.append(el("p",{},el("span",{text:(i+1)+". "+n}),el("span",{text:String(p)}))));
+ const put=()=>{const n=nm.value.trim(),p=parseInt(pt.value.replace(/\D/g,""),10);if(!n||isNaN(p))return;Q.rank=[...Q.rank.filter(x=>x[0].toLowerCase()!==n.toLowerCase()),[n,p]];keep();seen="";quiz()};
+ box.append(el("small",{text:"Uno de ustedes anota aquí los puntos de cada uno"}),nm,pt,el("button",{text:"Anotar",on:put}));
+ if(Q.rank.length)box.append(el("button",{text:"Vaciar tabla",on:()=>{Q.rank=[];keep();seen="";quiz()}}));return box}
+function quiz(){
+ const root=$("quiz");if(S.mode!==2||choosing)return;
+ if(!G){
+  if(seen==="new")return;seen="new";
+  const pickN=el("div",{cls:"seg"},...NS.map(n=>el("button",{text:String(n),"aria-pressed":String(Q.n===n),on:()=>{Q.n=n;keep();seen="";quiz()}}))),pickW=el("div",{cls:"seg"},...[1,2,3,5].map(n=>el("button",{text:n+" min","aria-pressed":String(Q.wait===n),on:()=>{Q.wait=n;keep();seen="";quiz()}})));
+  const inp=el("input",{id:"jc",placeholder:"Código",maxlength:"9",autocapitalize:"characters",autocomplete:"off","aria-label":"Código de la partida"});
+  root.replaceChildren(el("h2",{text:"Trivia: todos a la vez"}),el("p",{text:"Uno crea la partida y comparte el QR. A todos les sale la misma pregunta con cuatro alternativas, cada uno en su móvil."}),
+   el("p",{text:"Preguntas por ronda"}),pickN,el("p",{text:"Empieza dentro de"}),pickW,
+   el("button",{cls:"go",id:"mk",text:"Crear partida",on:()=>{const t=topics(),mask=CATS.reduce((v,c,i)=>v+(t.includes(c)?2**i:0),0),slot=Math.ceil((Date.now()+Q.wait*60000)/SLOT)%8640;enter(encode(mask,NS.indexOf(Q.n),slot))}}),
+   el("p",{text:"¿Ya hay una partida? Escribe su código:"}),el("div",{id:"join"},inp,el("button",{id:"jb",text:"Entrar",on:()=>enter(inp.value)})),bad&&el("p",{cls:"err",text:bad}));
+  return}
+ const w=where(),key=w.ph+w.r+"-"+w.i;
+ if(key!==seen){
+  seen=key;const out=el("button",{id:"out",text:"Salir de la partida",on:leave}),code=G.code.toUpperCase();
+  if(w.ph==="lobby")root.replaceChildren(el("h2",{text:"Escaneen para entrar"}),qr(),el("p",{style:"text-align:center",text:"O abran el juego, toquen Trivia y escriban:"}),el("div",{cls:"code",text:code}),el("p",{cls:"msg"},"Empieza en ",el("b",{id:"qt"})),el("p",{text:"Temas: "+(G.cats.length===CATS.length?"todos":G.cats.join(", "))+". "+G.n+" preguntas por ronda."}),out);
+  else if(w.ph==="end")root.replaceChildren(el("h2",{text:"Fin de la ronda "+(w.r+1)}),el("div",{cls:"pts",text:String(sum(w.r*G.n,(w.r+1)*G.n))}),el("p",{style:"text-align:center",text:"puntos en esta ronda. En total llevas "+sum(0,1e9)+"."}),el("p",{cls:"msg"},"La ronda "+(w.r+2)+" empieza en ",el("b",{id:"qt"})),table(),el("p",{style:"text-align:center",text:"Código para entrar: "+code}),out);
+  else{
+   const q=quest(w.i),me=Q.ans[w.i],show=w.ph==="show",ask=el("div",{cls:"ask"},el("small",{text:q.c}),el("b",{text:q.q}),q.em&&el("div",{cls:q.c===REB?"em t":"em",text:q.em}));
+   const alts=el("div",{cls:"alts"},...q.opts.map((t,j)=>{const b=el("button",{cls:show?(t===q.ok?"yes":"no")+(me&&me[0]===j?" mine2":""):me&&me[0]===j?"mine":"",on:()=>{const z=where();if(z.ph!=="ask"||z.i!==w.i||Q.ans[w.i])return;Q.ans[w.i]=[j,t===q.ok?500+Math.round(500*z.left/ASK):0];keep();seen="";quiz()}},el("em",{text:"ABCD"[j]}),el("span",{text:t}));if(me||show)b.disabled=true;return b}));
+   const say=show?(!me?"No respondiste a tiempo":me[1]?"¡Correcto! +"+me[1]:"Esta vez no"):me?"Respuesta guardada. Esperen a los demás":"Más rápido, más puntos";
+   root.replaceChildren(el("div",{cls:"top"},el("span",{text:`Ronda ${w.r+1}, pregunta ${w.k+1} de ${G.n}`}),el("span",{text:sum(0,1e9)+" pts"})),el("div",{cls:"bar"},el("i",{id:"qb"})),ask,alts,el("p",{cls:"msg",id:"say",text:say}),out);
+  }}
+ if($("qt"))$("qt").textContent=secs(w.left);
+ if($("qb"))$("qb").style.width=(w.ph==="ask"?w.left/ASK:0)*100+"%";
+}
+setInterval(()=>{if(G&&S.mode===2)quiz()},200);
+const fromHash=()=>{const m=location.hash.match(/^#k-([a-z0-9]{7})$/i);if(m&&(!G||G.code!==m[1].toLowerCase())){if(phase==="play")finish();enter(m[1]);return true}};
+addEventListener("hashchange",fromHash);
+if(!fromHash()){if(Q.code){G=open7(Q.code);if(!G||G.start!==Q.start||Date.now()-G.start>6*36e5){G=null;Q.code=""}}draw()}
+}</script></body></html>
