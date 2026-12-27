@@ -136,7 +136,7 @@ button{border-radius:10px;font-weight:700;font-size:16px}button:disabled{cursor:
 .race .w{line-height:1.25}.race .w b,.race .w small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.race small{color:var(--dim);font-weight:500;font-size:13px}
 .race .p{font:700 18px Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .race li.lead{grid-template-columns:28px 46px minmax(0,1fr) auto;height:76px;background:var(--sun);border-color:var(--sun);color:#fff;box-shadow:0 10px 26px #cf274740;z-index:2}.race li.lead .n,.race li.lead small{color:#fff}.race li.lead i{font-size:34px}.race li.lead .p{font-size:26px}.race li.lead b{font-size:19px}
-.race li.up{z-index:1}.up small,.race .gain{color:var(--good)}
+.race li.up{z-index:1}.race li.down:not(.lead) small{color:#b3261e}.up small,.race .gain{color:var(--good)}
 .news{font:700 22px/1.2 Sora,system-ui,sans-serif;text-align:center;text-wrap:balance;min-height:54px;display:grid;place-items:center;animation:pop .5s both}.near{text-align:center;color:var(--dim)}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;height:250px}
@@ -2614,7 +2614,7 @@ const BANK={
 "Geografía": "¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth\n¿Cuál es la capital de Canadá?|Ottawa|Toronto|Vancouver|Montreal\n¿Cuál es la capital de Turquía?|Ankara|Estambul|Esmirna|Antalya\n¿Cuál es la capital de Brasil?|Brasilia|Río de Janeiro|São Paulo|Salvador\n¿Cuál es la capital de Suiza?|Berna|Zúrich|Ginebra|Basilea\n¿Cuál es la capital de Marruecos?|Rabat|Casablanca|Marrakech|Fez\n¿Cuál es la capital de Islandia?|Reikiavik|Oslo|Helsinki|Dublín\n¿Cuál es el país más grande del mundo?|Rusia|China|Canadá|Estados Unidos\n¿Cuál es el país más pequeño del mundo?|Vaticano|Mónaco|San Marino|Malta\n¿Cuál es el océano más grande?|Pacífico|Atlántico|Índico|Ártico\n¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Chile\n¿Qué dos países comparten el lago Titicaca?|Perú y Bolivia|Perú y Chile|Bolivia y Brasil|Ecuador y Perú\n¿Cuál es el río más caudaloso del mundo?|Amazonas|Nilo|Danubio|Misisipi\n¿En qué continente está Egipto?|África|Asia|Europa|Oceanía\n¿A qué país pertenecen las islas Galápagos?|Ecuador|Perú|Chile|Colombia",
 "Cultura general": "¿Quién pintó la Mona Lisa?|Leonardo da Vinci|Miguel Ángel|Rafael|Picasso\n¿Quién pintó «La noche estrellada»?|Van Gogh|Monet|Dalí|Goya\n¿Quién pintó el «Guernica»?|Picasso|Dalí|Miró|Velázquez\n¿Quién escribió «Don Quijote»?|Miguel de Cervantes|Lope de Vega|Shakespeare|García Lorca\n¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez|Mario Vargas Llosa|Isabel Allende|Pablo Neruda\n¿Quién escribió «Romeo y Julieta»?|Shakespeare|Cervantes|Dante|Molière\n¿En qué año llegó el hombre a la Luna?|1969|1959|1975|1981\n¿En qué año cayó el Muro de Berlín?|1989|1979|1991|1961\n¿En qué año se hundió el Titanic?|1912|1898|1925|1936\n¿Cuántas casillas tiene un tablero de ajedrez?|64|49|81|100\n¿Cuántos anillos hay en la bandera olímpica?|Cinco|Cuatro|Seis|Siete\n¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel|Leonardo da Vinci|Botticelli|El Greco\n¿Quién es el dios griego del mar?|Poseidón|Zeus|Hades|Apolo\n¿Qué país ganó el Mundial de fútbol de 2022?|Argentina|Francia|Brasil|Croacia\n¿Qué escritor peruano ganó el Nobel en 2010?|Mario Vargas Llosa|César Vallejo|Julio Ramón Ribeyro|Ciro Alegría"
 };
-const WEB="https://cbrm06.github.io/Juegos-CBRM/",LIVE=/github\.io$|^localhost$/.test(location.hostname),LINK=(LIVE?location.origin+location.pathname:WEB)+"?v=6",ASK=10000,ASKPIC=15000,SHOW=2500,BOARD=6500,SOON=6000,DAY=864e5,SLOT=10000;
+const WEB="https://cbrm06.github.io/Juegos-CBRM/",LIVE=/github\.io$|^localhost$/.test(location.hostname),LINK=(LIVE?location.origin+location.pathname:WEB)+"?v=7",ASK=10000,ASKPIC=15000,SHOW=2500,BOARD=6500,SOON=6000,DAY=864e5,SLOT=10000;
 const AB="0123456789abcdefghjkmnpqrstvwxyz",NS=[5,10,15,20],CATS=Object.keys(M);
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=(a,f)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2665,7 +2665,8 @@ function where(){
  }
  return{ph:"end",r};
 }
-const sum=(a,b)=>Object.entries(Q.ans).reduce((t,[i,v])=>+i>=a&&+i<b?t+v[1]:t,0);
+// El total nunca baja de cero, aunque se falle
+const MISS=200,sum=(a,b)=>Object.entries(Q.ans).reduce((t,[i,v])=>+i>=a&&+i<b?Math.max(0,t+v[1]):t,0);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==="on"?e.onclick=a.on:x==="cls"?e.className=a.cls:x==="text"?e.textContent=a.text:e.setAttribute(x,a[x]);e.append(...k.filter(Boolean));return e};
 const secs=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function enter(code){const g=open7(code);if(!g){bad="Ese código no es válido. Revísalo.";seen="";quiz();return}G=g;bad="";if(Q.code!==g.code||Q.start!==g.start){Q.ans={};Q.starts=[]}G.starts=Q.starts=Q.starts||[];Q.code=g.code;Q.start=g.start;keep();seen="";S.mode=2;choosing=false;naming=!Q.name;link();draw()}
@@ -2711,8 +2712,8 @@ function hear(t){
 // Mis puntos hasta la última pregunta ya revelada, para no adelantar resultados
 function mine(){
  const w=where(),to=w.ph==="lobby"?0:w.ph==="soon"?w.r*G.n:w.ph==="end"?(w.r+1)*G.n:w.i+(w.ph==="ask"?0:1),a=Q.ans[to-1]||[];
- let k=0;while(Q.ans[to-1-k]?.[1])k++;
- return{id:Q.id,n:Q.name,i:Q.icon,t:sum(0,to),r:sum(w.r*G.n,to),q:to-1,d:a[1]||0,x:a[2]||0,k,g:G.starts,s:Date.now()};
+ let k=0;while(Q.ans[to-1-k]?.[1]>0)k++;
+ return{id:Q.id,n:Q.name,i:Q.icon,t:sum(0,to),r:sum(0,to)-sum(0,w.r*G.n),q:to-1,d:to?sum(0,to)-sum(0,to-1):0,x:a[2]||0,k,g:G.starts,s:Date.now()};
 }
 function sync(g){
  let ch=false,big=false;const now=Date.now();if(!G)return;
@@ -2726,7 +2727,7 @@ function begin(r){
  [0,500,1500,3000].forEach(d=>setTimeout(()=>tell(true),d));
 }
 function tell(force){if(!G||!Q.name||naming)return;const n=Date.now();if(!force&&n-beat<4000)return;beat=n;const t=JSON.stringify(mine());socks.forEach(x=>x.send(t))}
-function link(){unlink();if(!G)return;const tp="reto-paneton-cbrm/v6/"+G.code+"-"+G.start/SLOT;socks=HOSTS.map(h=>mq(h,tp))}
+function link(){unlink();if(!G)return;const tp="reto-paneton-cbrm/v7/"+G.code+"-"+G.start/SLOT;socks=HOSTS.map(h=>mq(h,tp))}
 function unlink(){if(socks.length&&Q.name){const t=JSON.stringify({id:Q.id,n:Q.name,i:Q.icon,t:0,r:0,s:Date.now(),bye:1});socks.forEach(x=>x.send(t))}socks.forEach(x=>x.stop());socks=[];PL=new Map()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&G&&!socks.some(x=>x.ok))link()});
 const order=()=>[...PL.values(),{...mine(),me:true}].sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n));
@@ -2746,13 +2747,13 @@ function place(ol,L,val,sub,i0){
   const i=L.indexOf(p),lead=i===0&&val(p)>0;let li=rows.get(p.id);
   if(!li){li=el("li",{},el("span",{cls:"n"}),el("i"),el("span",{cls:"w"},el("b"),el("small")),el("span",{cls:"p",text:"0"}));li.lastChild.dataset.v=val(p);li.lastChild.textContent=val(p);rows.set(p.id,li);ol.append(li)}
   const[n,ic,w,pt]=li.children;n.textContent=i+1;ic.textContent=p.i;w.firstChild.textContent=p.n+(p.me?" (tú)":"");w.lastChild.textContent=sub(p,i);
-  li.className=(p.me?"me ":"")+(lead?"lead ":"")+(i0&&i0.get(p.id)>i?"up":"");li.style.transform=`translateY(${y}px)`;y+=(lead?76:54)+8;count(pt,val(p));
+  li.className=(p.me?"me ":"")+(lead?"lead ":"")+(i0&&i0.get(p.id)>i?"up":i0&&p.d<0?"down":"");li.style.transform=`translateY(${y}px)`;y+=(lead?76:54)+8;count(pt,val(p));
  });
  ol.style.height=y+"px";
 }
 function news(A,L){
  const a=A[0],b=L[0],got=L.filter(p=>p.d>0),pos=new Map(A.map((p,i)=>[p.id,i])),up=L.map((p,i)=>[pos.get(p.id)-i,p]).sort((x,y)=>y[0]-x[0])[0],hot=[...L].sort((x,y)=>y.k-x.k)[0],fast=[...got].sort((x,y)=>y.x-x.x)[0];
- if(L.length<2)return b.d?`+${b.d} puntos`:"Esta se te escapó";
+ if(L.length<2)return b.d>0?`+${b.d} puntos`:b.d<0?`Pierdes ${-b.d} puntos`:"Esta se te escapó";
  if(!got.length)return"Nadie acertó esta";
  if(a.id!==b.id&&before(a,b.q)>0)return`${b.n} le quita el primer puesto a ${a.n}`;
  if(hot.k>=3)return`${hot.n} lleva ${hot.k} aciertos seguidos`;
@@ -2773,7 +2774,7 @@ function board(){
   const old=[...L].sort((a,b)=>before(b,w.i)-before(a,w.i)||a.n.localeCompare(b.n)),pos=new Map(old.map((p,i)=>[p.id,i]));
   if(!race.go){place(ol,old,p=>before(p,w.i),()=>"");return}
   const fast=[...L].filter(p=>p.q===w.i&&p.d>0).sort((a,b)=>b.x-a.x)[0];
-  place(ol,L,p=>p.t,(p,i)=>p.q!==w.i?"":[p.d?"+"+p.d:"Sin puntos",pos.get(p.id)>i?"▲ "+(pos.get(p.id)-i):"",p===fast&&L.length>1?"más veloz":"",p.k>1?"racha de "+p.k:""].filter(Boolean).join(" · "),pos);
+  place(ol,L,p=>p.t,(p,i)=>p.q!==w.i?"":[p.d>0?"+"+p.d:p.d<0?"−"+-p.d:"Sin puntos",pos.get(p.id)>i?"▲ "+(pos.get(p.id)-i):"",p===fast&&L.length>1?"más veloz":"",p.k>1?"racha de "+p.k:""].filter(Boolean).join(" · "),pos);
   const cur=L.map(p=>p.q===w.i?p:{...p,d:0});$("news").textContent=news(old,cur);$("near").textContent=near(L);
  }
  if($("pod")){
@@ -2793,7 +2794,7 @@ function quiz(){
   const pickN=el("div",{cls:"seg"},...NS.map(n=>el("button",{text:String(n),"aria-pressed":String(Q.n===n),on:()=>{Q.n=n;keep();seen="";quiz()}})));
   const inp=el("input",{id:"jc",placeholder:"Código",maxlength:"9",autocapitalize:"characters",autocomplete:"off","aria-label":"Código de la partida"});
   root.replaceChildren(el("h2",{text:"Trivia"}),el("p",{text:"Crea la partida y comparte el QR. Todos responden la misma pregunta a la vez, cada uno en su móvil."}),
-   LIVE?"":el("p",{cls:"msg"},"Para jugar varios a la vez, abran la web: ",el("a",{href:WEB+"?v=6",target:"_blank",rel:"noopener",text:"abrir la web"})),
+   LIVE?"":el("p",{cls:"msg"},"Para jugar varios a la vez, abran la web: ",el("a",{href:WEB+"?v=7",target:"_blank",rel:"noopener",text:"abrir la web"})),
    el("p",{text:"Preguntas por ronda"}),pickN,
    el("button",{cls:"go",id:"mk",text:"Crear partida",on:()=>{const t=topics(),mask=CATS.reduce((v,c,i)=>v+(t.includes(c)?2**i:0),0),slot=Math.floor(Date.now()/SLOT)%8640;enter(encode(mask,NS.indexOf(Q.n),slot))}}),
    el("p",{text:"¿Ya hay una partida? Escribe su código:"}),el("div",{id:"join"},inp,el("button",{id:"jb",text:"Entrar",on:()=>enter(inp.value)})),bad?el("p",{cls:"err",text:bad}):"");
@@ -2809,14 +2810,14 @@ function quiz(){
  if(key!==seen){
   seen=key;const out=el("button",{id:"out",text:"Salir de la partida",on:leave}),code=G.code.toUpperCase(),lv=el("p",{id:"live"});
   const start=t=>el("button",{cls:"go",id:"st",text:t,on:()=>begin(G.starts.length)});
-  if(w.ph==="lobby")root.replaceChildren(el("h2",{text:"Escaneen para entrar"}),qr()||"",el("div",{cls:"code",text:code}),el("p",{style:"text-align:center",text:"Ya están dentro"}),el("div",{cls:"who",id:"pl"}),start("Empezar"),el("p",{cls:"near",text:"Cuando estén todos, uno toca Empezar y arranca en todos los móviles."}),lv,el("p",{id:"info",text:"Temas: "+(G.cats.length===CATS.length?"todos":G.cats.join(", "))+". "+G.n+" preguntas por ronda, 10 segundos cada una y 15 si es de imágenes. Versión 6."}),el("button",{id:"ren",text:"Cambiar mi nombre o icono",on:()=>{naming=true;seen="";quiz()}}),out);
+  if(w.ph==="lobby")root.replaceChildren(el("h2",{text:"Escaneen para entrar"}),qr()||"",el("div",{cls:"code",text:code}),el("p",{style:"text-align:center",text:"Ya están dentro"}),el("div",{cls:"who",id:"pl"}),start("Empezar"),el("p",{cls:"near",text:"Cuando estén todos, uno toca Empezar y arranca en todos los móviles."}),lv,el("p",{id:"info",text:"Temas: "+(G.cats.length===CATS.length?"todos":G.cats.join(", "))+". "+G.n+" preguntas por ronda, 10 segundos cada una y 15 si es de imágenes."}),el("p",{id:"pts",text:"Acertar suma de 500 a 1000 puntos, según la rapidez. Fallar resta "+MISS+". No responder ni suma ni resta. Puedes cambiar tu respuesta hasta que acabe el tiempo, y cuenta el momento del último cambio. Versión 7."}),el("button",{id:"ren",text:"Cambiar mi nombre o icono",on:()=>{naming=true;seen="";quiz()}}),out);
   else if(w.ph==="soon")root.replaceChildren(el("h2",{text:"Ronda "+(w.r+1)}),el("div",{cls:"big3",id:"qt"}),el("p",{cls:"near",text:"Prepárense"}));
   else if(w.ph==="board"){race={i:w.i,go:false};root.replaceChildren(el("div",{cls:"news",id:"news",text:"Así van…"}),el("ol",{cls:"race",id:"race"}),el("p",{cls:"near",id:"near"}),lv);const me=race;wait(()=>{if(race!==me||!$("news"))return;me.go=true;$("news").style.animation="none";void $("news").offsetWidth;$("news").style.animation="";board()},w.left>BOARD-900?1100:0)}
   else if(w.ph==="end")root.replaceChildren(el("p",{cls:"near",text:"Fin de la ronda "+(w.r+1)}),el("h2",{id:"lead"}),el("div",{cls:"podium",id:"pod"}),el("div",{cls:"team",id:"rest"}),el("p",{cls:"near",id:"near"}),el("p",{cls:"near",id:"best"}),start("Empezar la ronda "+(w.r+2)),lv,el("p",{cls:"near",text:"La siguiente ronda es opcional: empieza solo si alguien toca el botón. Código para entrar: "+code}),out);
   else{
    const q=quest(w.i),me=mark(w.i,w.r),born=performance.now(),show=w.ph==="show",ask=el("div",{cls:"ask"},el("small",{text:q.c}),el("b",{text:q.q}),q.em?el("div",{cls:q.c===REB?"em t":"em",text:q.em}):"");
-   const alts=el("div",{cls:"alts"},...q.opts.map((t,j)=>{const b=el("button",{cls:show?(t===q.ok?"yes":"no")+(me&&me[0]===j?" mine2":""):me&&me[0]===j?"mine":"",on:e=>{const z=where();if(z.ph!=="ask"||z.i!==w.i||mark(w.i,w.r))return;if(e.detail&&(!b.armed||performance.now()-born<300))return;const x=t===q.ok?Math.round(500*z.left/z.all):0;Q.ans[w.i]=[j,t===q.ok?500+x:0,x,G.starts[w.r]];keep();seen="";quiz()}},el("em",{text:"ABCD"[j]}),el("span",{text:t}));b.onpointerdown=()=>{b.armed=true};if(me||show)b.disabled=true;return b}));
-   const say=show?(!me?"Se acabó el tiempo":me[1]?`Correcto: +500, y +${me[2]??0} por rapidez`:"Incorrecto"):me?"Respuesta guardada":"Cuanto antes aciertes, más puntos extra";
+   const alts=el("div",{cls:"alts"},...q.opts.map((t,j)=>{const b=el("button",{cls:show?(t===q.ok?"yes":"no")+(me&&me[0]===j?" mine2":""):me&&me[0]===j?"mine":"",on:e=>{const z=where();if(z.ph!=="ask"||z.i!==w.i||mark(w.i,w.r)?.[0]===j)return;if(e.detail&&(!b.armed||performance.now()-born<300))return;const x=t===q.ok?Math.round(500*z.left/z.all):0;Q.ans[w.i]=[j,t===q.ok?500+x:-MISS,x,G.starts[w.r]];keep();seen="";quiz()}},el("em",{text:"ABCD"[j]}),el("span",{text:t}));b.onpointerdown=()=>{b.armed=true};if(show)b.disabled=true;return b}));
+   const say=show?(!me?"Sin respuesta: ni sumas ni restas":me[1]>0?`Correcto: +500, y +${me[2]??0} por rapidez`:mine().d<0?`Incorrecto: pierdes ${-mine().d} puntos`:"Incorrecto, pero no tenías puntos que perder"):me?"Guardada. Puedes cambiarla hasta que acabe el tiempo":"Cuanto antes aciertes, más puntos extra";
    root.replaceChildren(el("div",{cls:"top"},el("span",{text:`Ronda ${w.r+1} · ${w.k+1} de ${G.n}`}),el("span",{id:"qs"}),el("span",{text:mine().t+" pts"})),el("div",{cls:"bar"},el("i",{id:"qb"})),ask,alts,el("p",{cls:"msg",id:"say",text:say}),out);
   }
   tell(w.ph!=="ask");board();
