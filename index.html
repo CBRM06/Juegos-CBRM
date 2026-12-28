@@ -74,7 +74,7 @@ ol{margin:8px 0 0;padding-left:22px}li{margin-bottom:6px}
 <style>
 #quiz h2{text-align:center}#qr{background:#fff;border-radius:14px;padding:14px;width:min(260px,100%);margin:auto}#qr svg{display:block;width:100%;height:auto}
 .code{font:400 40px Sora,system-ui,sans-serif;text-align:center;letter-spacing:5px;color:var(--sun)}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#lvs{grid-template-columns:1fr 1fr 1.3fr}.seg button{padding:4px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.outs{display:grid;gap:10px}#lvs{grid-template-columns:1fr 1fr 1.3fr}.seg button{padding:4px}
 #join{display:flex;gap:8px}#quiz input{font:800 18px Inter,system-ui,sans-serif;min-height:52px;width:100%;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}
 #join button{flex:none}#quiz .err{color:var(--sun);text-align:center}
 .bar{height:12px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
@@ -2721,7 +2721,7 @@ const THINK={
 "Lógica": "Ana es más alta que Luis, y Luis es más alto que Marta. ¿Quién es la persona más baja?|Marta|Luis|Ana|No se sabe\nTodos los mirlos son aves. Kiko es un ave. ¿Kiko es un mirlo?|No se puede saber|Sí, seguro|No, seguro|Solo si vuela\nSi anteayer fue martes, ¿qué día será pasado mañana?|Sábado|Viernes|Domingo|Jueves\nSi mañana es lunes, ¿qué día fue ayer?|Sábado|Domingo|Viernes|Martes\n¿Qué es de mí el hijo del hermano de mi papá?|Mi primo|Mi tío|Mi sobrino|Mi hermano\n¿Qué es de mí el suegro del marido de mi hermana?|Mi papá|Mi tío|Mi abuelo|Mi cuñado\nUna mujer dice: «Es la única hija de mi madre». ¿De quién habla?|De ella misma|De su prima|De su tía|De su hermana\nUn hombre sin hermanos mira una foto y dice: «El padre de este hombre es el hijo de mi padre». ¿Quién sale?|Su hijo|Él mismo|Su padre|Su sobrino\nHay medias negras y blancas mezcladas en un cajón. A oscuras, ¿cuántas sacas para tener seguro un par igual?|3|2|4|10\nHay medias rojas, azules y verdes en un cajón. A oscuras, ¿cuántas sacas para tener seguro un par igual?|4|3|6|2\nHay un gato en cada esquina de una sala cuadrada, y cada gato ve a 3 gatos. ¿Cuántos gatos hay?|4|12|16|7\nDos padres y dos hijos comen un huevo cada uno, pero solo se comen 3 huevos. ¿Por qué?|Son abuelo, padre e hijo|Uno no tenía hambre|Compartieron uno|Uno llegó tarde\nUna pareja tiene 5 hijos varones y cada uno tiene una hermana. ¿Cuántos hijos tiene como mínimo?|6|10|5|7\nCuatro personas se dan la mano, todas con todas, una sola vez. ¿Cuántos apretones hay?|6|4|8|12\nSeis personas se dan la mano, todas con todas, una sola vez. ¿Cuántos apretones hay?|15|12|30|18\nTres cajas, un premio y un solo cartel verdadero. A: «Está aquí». B: «No está aquí». C: «No está en A». ¿Dónde está?|En la B|En la A|En la C|No se puede saber\nUn granjero tiene 17 ovejas y se le escapan todas menos 9. ¿Cuántas le quedan?|9|8|17|0\nDebes cruzar un río con un lobo, una cabra y una col, de uno en uno. ¿Qué cruzas primero?|La cabra|El lobo|La col|Da igual\nUn reloj tarda 5 segundos en dar 6 campanadas. ¿Cuánto tarda en dar 12?|11 segundos|10 segundos|12 segundos|13 segundos\n¿Cuántos cortes haces para partir un tronco en 4 trozos?|3|4|5|2\nPartir un tronco en 2 lleva 5 minutos. ¿Cuánto lleva partirlo en 4 trozos, corte a corte?|15 minutos|10 minutos|20 minutos|25 minutos\nUn ciclista tarda 80 minutos en ir y 1 hora y 20 en volver. ¿En qué viaje tardó menos?|Tardó lo mismo|En la ida|En la vuelta|Falta la distancia\nSon las 3 en punto. ¿Qué hora parece marcar el reloj de agujas en un espejo?|Las 9|Las 3|Las 6|Las 12\nMiras al norte y giras a la derecha dos veces, un cuarto de vuelta cada vez. ¿Hacia dónde miras?|Al sur|Al norte|Al este|Al oeste\nMiras al sur y giras un cuarto de vuelta a la izquierda. ¿Hacia dónde miras?|Al este|Al oeste|Al norte|Al sur\nPintas un cubo por fuera y lo cortas en 27 cubitos iguales. ¿Cuántos quedan sin pintura?|1|0|6|8\n¿Cuántas caras planas tiene un lápiz de seis lados sin punta?|8|6|7|10\nNació en enero, pero celebra su cumpleaños en verano. ¿Cómo puede ser?|Vive en el hemisferio sur|Nació de noche|Es año bisiesto|Le mintieron\n¿Cuál sobra entre estos animales?|Tiburón|Ballena|Delfín|Foca\n¿Cuál sobra entre estos instrumentos?|Flauta|Violín|Guitarra|Arpa\n¿Cuál sobra entre estos astros?|La Luna|Marte|Venus|Júpiter\n¿Cuál sobra entre estos países?|Egipto|Perú|Chile|Bolivia\n¿Cuál sobra entre estas figuras?|Cubo|Cuadrado|Triángulo|Círculo\n¿Cuál sobra entre estos alimentos?|Pera|Zanahoria|Rábano|Remolacha\n¿Cuál sobra entre estos animales que vuelan?|Murciélago|Loro|Águila|Búho\n¿Cuál sobra entre estas ciudades?|Barcelona|Lima|Varsovia|Bucarest\nAve es a nido como abeja es a…|Colmena|Miel|Flor|Aguijón\nPie es a zapato como mano es a…|Guante|Anillo|Dedo|Brazo\nAutor es a libro como escultor es a…|Estatua|Martillo|Museo|Piedra\nTermómetro es a temperatura como reloj es a…|Tiempo|Aguja|Pulsera|Pared\nBarco es a mar como avión es a…|Cielo|Piloto|Aeropuerto|Ala",
 "Números": "¿Qué número sigue? 2, 4, 8, 16…|32|24|30|20\n¿Qué número sigue? 1, 4, 9, 16…|25|20|24|32\n¿Qué número sigue? 1, 1, 2, 3, 5, 8…|13|11|12|10\n¿Qué número sigue? 3, 6, 11, 18, 27…|38|36|39|37\n¿Qué número sigue? 100, 81, 64, 49…|36|25|40|34\n¿Qué número sigue? 1, 3, 6, 10, 15…|21|20|18|25\n¿Qué número sigue? 80, 40, 20, 10…|5|0|8|2\n¿Qué número sigue? 2, 6, 12, 20, 30…|42|40|36|44\n¿Qué número sigue? 1, 2, 6, 24…|120|48|96|72\n¿Qué letra sigue? L, M, M, J, V…|S|D|L|M\n¿Qué letra sigue? E, F, M, A, M, J, J…|A|S|J|D\n¿Qué letra sigue? U, D, T, C, C, S, S…|O|N|D|C\n¿Cuánto es 2 + 2 × 2?|6|8|4|10\n¿Cuánto es 30 dividido entre un medio?|60|15|45|32\n¿Cuánto es el 20 % de 150?|30|20|35|15\nAlgo cuesta 80 € y tiene un 25 % de descuento. ¿Cuánto pagas?|60 €|55 €|65 €|20 €\nAlgo de 100 € sube un 10 % y luego baja un 10 %. ¿Cuánto cuesta ahora?|99 €|100 €|101 €|90 €\nUn bate y una pelota cuestan 1,10 €. El bate cuesta 1 € más que la pelota. ¿Cuánto cuesta la pelota?|5 céntimos|10 céntimos|1 céntimo|15 céntimos\nTengo el doble de tu edad y entre los dos sumamos 36 años. ¿Cuántos tengo yo?|24|18|12|26\nCuando yo tenía 6 años, mi hermana tenía la mitad. Ahora tengo 40. ¿Cuántos tiene ella?|37|20|34|43\nUn papá tiene 40 años y su hijo, 10. ¿Dentro de cuántos años tendrá el doble que su hijo?|20|10|30|15\nUn tren va a 60 km por hora. ¿Cuánto avanza en 10 minutos?|10 km|6 km|60 km|1 km\nCuatro pintores tardan 6 horas en pintar una casa. ¿Cuánto tardan ocho al mismo ritmo?|3 horas|12 horas|4 horas|2 horas\n¿Cuántas horas tiene una semana?|168|144|186|124\nEscribes los números del 1 al 100. ¿Cuántas veces escribes la cifra 9?|20|10|11|19\n¿Cuánto suman los números del 1 al 10?|55|50|45|60\nTiras dos dados y sumas. ¿Qué resultado es el más probable?|7|6|12|8\nUna moneda sale cara 5 veces seguidas. ¿Qué probabilidad hay de que vuelva a salir cara?|La mitad|Casi ninguna|Casi segura|Una de seis\n¿Cuál de estas fracciones es la mayor?|3/4|2/3|5/8|1/2\nUna pizza tiene 8 porciones y se comen tres cuartos. ¿Cuántas quedan?|2|6|4|3\nPienso un número, le sumo 7, multiplico por 2 y me da 30. ¿Qué número es?|8|15|11|9\n¿Cuántos minutos hay entre las 10:45 y las 12:10?|85|75|95|65\nHay gallinas y conejos: 10 cabezas y 28 patas. ¿Cuántos conejos hay?|4|6|5|3\nCon 1 kilo de harina salen 8 panes. ¿Cuánta necesitas para 20 panes?|2,5 kilos|2 kilos|3 kilos|4 kilos\n¿Qué ángulo forman las agujas del reloj a las 3 en punto?|90°|45°|60°|120°\n¿Cuántos cuadrados hay en total en una cuadrícula de 2 × 2?|5|4|6|8"
 };
-const WEB="https://cbrm06.github.io/Juegos-CBRM/",LIVE=/github\.io$|^localhost$/.test(location.hostname),VER=14,LINK=(LIVE?location.origin+location.pathname:WEB)+"?v="+VER,ASK=10000,ASKPIC=15000,SHOW=2500,BOARD=6500,SOON=6000,SOOND=16000,BET=300,DAY=864e5,SLOT=10000;
+const WEB="https://cbrm06.github.io/Juegos-CBRM/",LIVE=/github\.io$|^localhost$/.test(location.hostname),VER=15,LINK=(LIVE?location.origin+location.pathname:WEB)+"?v="+VER,ASK=10000,ASKPIC=15000,SHOW=2500,BOARD=6500,SOON=6000,SOOND=16000,BET=300,DAY=864e5,SLOT=10000;
 const AB="0123456789abcdefghjkmnpqrstvwxyz",NS=[5,10,15,20],CATS=Object.keys(M);
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=(a,f)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2747,7 +2747,7 @@ const LV=["Normal","Difícil","Para pensar"],LVT=["10 segundos por pregunta; 15 
 const QS=[build(false),build(true),{}],QB=QS[0],TC=Object.keys(THINK),ALLC=[...CATS,...TC];
 {const f=rng(4242);for(const c of TC)QS[2][c]=shuf(rows(THINK[c],c),f);QS[2][REB]=QS[0][REB]}
 const ICONS=["🦙","🦊","🦁","🐺","🦅","🐙","🦈","🐢","🎩","👑","🎸","🎲","🌶️","🍷","⚡","🌙","🏔️","🚀"];
-let Q={code:"",n:10,ans:{},starts:[],kinds:[],half:{},bets:{},as:{},host:"",lv:0,kid:false,tv:false,tm:0,mute:false,seen:[],id:"",name:"",icon:""};
+let Q={code:"",n:10,ans:{},starts:[],kinds:[],half:{},bets:{},as:{},host:"",lv:0,z:[0,0],kid:false,tv:false,tm:0,mute:false,seen:[],id:"",name:"",icon:""};
 try{Q={...Q,...JSON.parse(localStorage.getItem("reto-trivia")||"{}")}}catch(e){}
 if(!Q.id)Q.id=Math.random().toString(36).slice(2,12);
 const keep=()=>{try{localStorage.setItem("reto-trivia",JSON.stringify(Q))}catch(e){}};
@@ -2779,9 +2779,9 @@ function open7(code){
  for(const x of later){const a=(x.key||x.q).toLowerCase();if(!got.has(a)){got.add(a);list.push(x)}}
  return{code,start,cats,lv,n:NS[k%4],starts:[],kinds:[],list,seed:start/SLOT|0};
 }
-const quest=i=>G.list[i%G.list.length];
+const quest=i=>G.list[(Q.z[1]+i)%G.list.length];
 // 15 segundos con imágenes y en las bíblicas; en las infantiles, 5 con un solo dibujo y 8 si hay que leer
-const SLOW=["La Biblia",VERSE],after=()=>G.lv===2?5000:SHOW,span=i=>{const q=G.list[i%G.list.length];if(G.lv===2)return 30000;if(G.lv===1)return q.c===KID?12000:q.em||SLOW.includes(q.c)?20000:15000;if(q.c===KID)return q.em&&(IMG[q.em]||marks(q.em)===1)?5000:8000;return q.em||SLOW.includes(q.c)?ASKPIC:ASK};
+const SLOW=["La Biblia",VERSE],after=()=>G.lv===2?5000:SHOW,span=i=>{const q=quest(i);if(G.lv===2)return 30000;if(G.lv===1)return q.c===KID?12000:q.em||SLOW.includes(q.c)?20000:15000;if(q.c===KID)return q.em&&(IMG[q.em]||marks(q.em)===1)?5000:8000;return q.em||SLOW.includes(q.c)?ASKPIC:ASK};
 // Las rondas empiezan cuando alguien toca el botón; la hora de inicio viaja en los avisos de todos
 // Un duelo es una ronda de 3 preguntas entre los dos primeros; kinds guarda [idA,idB,nombreA,nombreB,iconoA,iconoB]
 const rn=r=>G.kinds[r]?3:G.n,rb=r=>{let t=0;for(let j=0;j<r;j++)t+=rn(j);return t};
@@ -2804,7 +2804,7 @@ const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x===
 const secs=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 // El creador reparte equipos y marca a los niños; los demás lo reciben en sus avisos
 function assign(){if(!boss())return;const a=Q.as[Q.id];Q.tm=a?a[0]:0;Q.kid=!!(a&&a[1])}
-function enter(code){const g=open7(code);if(!g){bad="Ese código no es válido. Revísalo.";seen="";quiz();return}if(G)unlink();G=dress(g);bad="";if(Q.code!==g.code||Q.start!==g.start){Q.ans={};Q.starts=[];Q.kinds=[];Q.half={};Q.bets={};Q.tm=0;Q.kid=false}hostName="";assign();G.starts=Q.starts;G.kinds=Q.kinds;Q.code=g.code;Q.start=g.start;keep();seen="";S.mode=2;choosing=false;if(!boss())Q.tv=false;naming=!Q.name&&!Q.tv;resume=false;link();draw()}
+function enter(code){const g=open7(code);if(!g){bad="Ese código no es válido. Revísalo.";seen="";quiz();return}if(G)unlink();G=dress(g);bad="";if(Q.code!==g.code||Q.start!==g.start){Q.ans={};Q.z=[0,0];Q.starts=[];Q.kinds=[];Q.half={};Q.bets={};Q.tm=0;Q.kid=false}hostName="";assign();G.starts=Q.starts;G.kinds=Q.kinds;Q.code=g.code;Q.start=g.start;keep();seen="";S.mode=2;choosing=false;if(!boss())Q.tv=false;naming=!Q.name&&!Q.tv;resume=false;link();draw()}
 const leave=()=>{unlink();G=null;$("quiz").classList.remove("tv");document.body.classList.remove("wide");Q.code="";Q.ans={};keep();seen="";if(/^#k-/.test(location.hash))try{history.replaceState(null,"","#")}catch(e){}draw()};
 function qr(){
  const d=el("div",{id:"qr"});try{const q=qrcode(0,"M");q.addData(LINK+"#k-"+G.code);q.make();d.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return null}return d}
@@ -2871,6 +2871,10 @@ function hear(t,fast){
  let m;try{m=JSON.parse(t)}catch(e){return}
  if(m&&m.e){if(m.id!==Q.id&&REACT.includes(m.e)&&typeof m.n==="string")fly(m.e,m.n.slice(0,14));return}
  if(!m||typeof m.id!=="string"||m.id.length>14||typeof m.n!=="string"||!isFinite(m.t)||!isFinite(m.r)||!isFinite(m.s))return;
+ // z = [veces que el creador puso los puntos a cero, pregunta por la que se sigue]
+ const z=Array.isArray(m.z)&&m.z.length===2&&m.z.every(x=>Number.isInteger(x)&&x>=0&&x<1e5)?m.z:[0,0];if(!G)return;
+ if(z[0]>Q.z[0])wipe(z);
+ else if(z[0]<Q.z[0]){m.t=m.r=m.d=m.x=m.k=0;m.q=-1;m.g=m.y=m.st=undefined;if(m.id!==Q.id&&Date.now()-lastZ>1000){lastZ=Date.now();setTimeout(()=>tell(true,!fast),150)}}
  // Las horas se pasan al reloj de este móvil: así da igual si alguno tiene la hora desajustada
  if(Array.isArray(m.g)&&m.g.every(Number.isFinite)){const o=Date.now()-m.s;sync(m.g.map(t=>Math.round(t+o)),Array.isArray(m.y)?m.y:[])}
  if(m.id===Q.id)return;
@@ -2881,13 +2885,24 @@ function hear(t,fast){
  if(!o&&!m.bye)setTimeout(()=>tell(true,!fast),200+Math.random()*900);
  if(!o||m.bye||o.t!==+m.t||o.q!==+m.q||o.n!==m.n||o.i!==m.i||o.tm!==(m.tm||0)||m.st&&!o.st)board();
 }
+// Puntos a cero: mismas personas, equipos y sala; las preguntas siguen por donde iban, sin repetir
+let lastZ=0,zero=0;
+function wipe(z){
+ Q.z=z;Q.ans={};Q.starts=[];Q.kinds=[];Q.half={};Q.bets={};G.starts=Q.starts;G.kinds=Q.kinds;race=null;recap=false;zero=0;
+ for(const p of PL.values()){p.t=p.r=p.d=p.x=p.k=0;p.q=-1;p.st=undefined}
+ keep();seen="";quiz();board()}
+function toZero(){
+ if(!boss())return;if(Date.now()-zero>5000){zero=Date.now();setTimeout(()=>{if($("tozero")&&Date.now()-zero>4900)$("tozero").textContent=ZERO},5000);$("tozero").textContent="¿Seguro? Toca otra vez y todos vuelven a 0";return}
+ const w=where(),done=w.ph==="lobby"?0:w.ph==="soon"?rb(w.r):w.ph==="end"?rb(w.r+1):w.i+1;wipe([Q.z[0]+1,Q.z[1]+done]);scrollTo(0,0);
+ [0,500,1500,3000].forEach(d=>setTimeout(()=>tell(true),d))}
+const ZERO="Terminar rondas y volver a 0";
 // Mis puntos hasta la última pregunta ya revelada, para no adelantar resultados
 function mine(){
  const H=boss()?{h:1,as:Q.as}:{};
- if(Q.tv)return{...H,id:Q.id,n:"TV",i:"🎲",tv:1,t:0,r:0,q:-1,g:G.starts,y:G.kinds,v:VER,s:Date.now()};
+ if(Q.tv)return{...H,id:Q.id,n:"TV",i:"🎲",tv:1,t:0,r:0,q:-1,z:Q.z,g:G.starts,y:G.kinds,v:VER,s:Date.now()};
  const w=where(),b=rb(w.r),to=w.ph==="lobby"?0:w.ph==="soon"?b:w.ph==="end"?rb(w.r+1):w.i+(w.ph==="ask"?0:1),a=Q.ans[to-1]||[];
  let k=0;while(Q.ans[to-1-k]?.[1]>0)k++;
- return{...H,id:Q.id,n:Q.name,i:Q.icon,t:sum(0,to),r:sum(0,to)-sum(0,b),q:to-1,d:to?sum(0,to)-sum(0,to-1):0,x:a[2]||0,k,tm:Q.tm,st:w.ph==="end"?stats(to):undefined,g:G.starts,y:G.kinds,v:VER,s:Date.now()};
+ return{...H,id:Q.id,n:Q.name,i:Q.icon,t:sum(0,to),r:sum(0,to)-sum(0,b),q:to-1,d:to?sum(0,to)-sum(0,to-1):0,x:a[2]||0,k,tm:Q.tm,st:w.ph==="end"?stats(to):undefined,z:Q.z,g:G.starts,y:G.kinds,v:VER,s:Date.now()};
 }
 // Resumen de cada jugador: aciertos, fallos, velocidad media (0-100), mejor racha, tema fuerte y aciertos en él
 function stats(to){
@@ -2912,7 +2927,7 @@ function tell(force,must){
  if(!G||!Q.name&&!Q.tv||naming)return;const n=Date.now();if(!force&&n-beat<4000)return;beat=n;const me=mine(),t=JSON.stringify(me);socks.forEach(x=>x.send(t));
  // Por la segunda vía van siempre la entrada y los inicios de ronda; los puntos, solo si alguien depende de ella
  const need=!socks.some(x=>x.ok)||[...PL.values()].some(p=>!p.f);
- slow?.send(t,[me.n,me.i,me.g.length,need?me.q:"",me.tm,me.h?JSON.stringify(me.as):""].join("|"),must);
+ slow?.send(t,[me.n,me.i,me.z[0],me.g.length,need?me.q:"",me.tm,me.h?JSON.stringify(me.as):""].join("|"),must);
 }
 function link(keepAll){const old=PL;stopAll();if(!G)return;if(keepAll)PL=old;const id=G.code+"-"+G.start/SLOT;socks=HOSTS.map(h=>mq(h,"reto-paneton-cbrm/g/"+id));slow=LIVE?nt("reto-paneton-cbrm-"+id):null}
 function stopAll(){socks.forEach(x=>x.stop());socks=[];slow?.stop();slow=null;PL=new Map()}
@@ -3049,9 +3064,9 @@ function quiz(){
   return}
  const w=where();if(w.ph!=="end")recap=false;const key=w.ph+w.r+"-"+w.i+(recap?"s":"");$("quiz").classList.toggle("tv",!!Q.tv);document.body.classList.toggle("wide",!!Q.tv&&S.mode===2);
  if(key!==seen){
-  seen=key;const out=el("button",{id:"out",text:"Salir de la partida",on:leave}),code=G.code.toUpperCase(),lv=el("p",{id:"live"});
+  seen=key;const bye=el("button",{id:"out",text:"Salir de la partida",on:leave}),out=boss()&&w.ph!=="lobby"?el("div",{cls:"outs"},el("button",{id:"tozero",text:Date.now()-zero<5000?"¿Seguro? Toca otra vez y todos vuelven a 0":ZERO,on:toZero}),bye):bye,code=G.code.toUpperCase(),lv=el("p",{id:"live"});
   const start=t=>el("button",{cls:"go",id:"st",text:t,on:()=>begin(G.starts.length)});
-  if(w.ph==="lobby")root.replaceChildren(el("h2",{text:"Escaneen para entrar"}),qr()||"",el("div",{cls:"code",text:code}),el("p",{style:"text-align:center",id:"modo",text:"Modo: "+LV[G.lv]}),el("p",{style:"text-align:center",text:"Ya están dentro"}),el("div",{cls:"who",id:"pl"}),boss()?el("div",{id:"crew"}):el("p",{cls:"msg",id:"whoh",text:hold()}),boss()?start("Empezar"):"",boss()?el("p",{cls:"near",text:"Solo tú puedes empezar. Arranca a la vez en todos los móviles."}):"",lv,el("p",{id:"info",text:"Modo "+LV[G.lv]+(G.lv===2?"":". Temas: "+(G.cats.length===CATS.length?"todos":G.cats.join(", ")))+". "+G.n+" preguntas por ronda. "+(G.lv===2?"30 segundos por pregunta.":LVT[G.lv])}),el("p",{id:"pts",text:"Acertar suma de 500 a 1000 puntos, según la rapidez. Fallar resta "+MISS+". No responder son 0 puntos. Puedes cambiar tu respuesta hasta que acabe el tiempo, y cuenta el momento del último cambio. La última pregunta de cada ronda vale doble. Tienes un 50/50 por ronda. Versión "+VER+"."}),reacts(),el("button",{id:"ren",text:Q.tv?"Jugar también en este móvil":boss()?"Cambiar nombre, icono o pantalla grande":"Cambiar mi nombre o icono",on:()=>{naming=true;seen="";quiz()}}),out);
+  if(w.ph==="lobby")root.replaceChildren(el("h2",{text:"Escaneen para entrar"}),qr()||"",el("div",{cls:"code",text:code}),Q.z[0]?el("p",{cls:"msg",id:"cero",text:"Puntos a cero. La próxima ronda empieza de nuevo."}):"",el("p",{style:"text-align:center",id:"modo",text:"Modo: "+LV[G.lv]}),el("p",{style:"text-align:center",text:"Ya están dentro"}),el("div",{cls:"who",id:"pl"}),boss()?el("div",{id:"crew"}):el("p",{cls:"msg",id:"whoh",text:hold()}),boss()?start("Empezar"):"",boss()?el("p",{cls:"near",text:"Solo tú puedes empezar. Arranca a la vez en todos los móviles."}):"",lv,el("p",{id:"info",text:"Modo "+LV[G.lv]+(G.lv===2?"":". Temas: "+(G.cats.length===CATS.length?"todos":G.cats.join(", ")))+". "+G.n+" preguntas por ronda. "+(G.lv===2?"30 segundos por pregunta.":LVT[G.lv])}),el("p",{id:"pts",text:"Acertar suma de 500 a 1000 puntos, según la rapidez. Fallar resta "+MISS+". No responder son 0 puntos. Puedes cambiar tu respuesta hasta que acabe el tiempo, y cuenta el momento del último cambio. La última pregunta de cada ronda vale doble. Tienes un 50/50 por ronda. Versión "+VER+"."}),reacts(),el("button",{id:"ren",text:Q.tv?"Jugar también en este móvil":boss()?"Cambiar nombre, icono o pantalla grande":"Cambiar mi nombre o icono",on:()=>{naming=true;seen="";quiz()}}),out);
   else if(w.ph==="soon"&&G.kinds[w.r]){
    const d=G.kinds[w.r],inn=d.includes(Q.id)&&d.indexOf(Q.id)<2,one=j=>el("button",{cls:"duelist","aria-pressed":String(Q.bets[w.r]===d[j]),on:()=>{Q.bets[w.r]=d[j];keep();seen="";quiz()}},el("i",{text:d[4+j]}),el("b",{text:d[2+j]})),A=one(0),B=one(1);if(inn||Q.tv)A.disabled=B.disabled=true;
    root.replaceChildren(el("h2",{text:"Duelo final"}),el("div",{cls:"versus"},A,el("span",{text:"VS"}),B),el("p",{cls:"msg",text:inn?"Son 3 preguntas. Quien sume más gana 500 puntos extra.":Q.tv?"Los demás están apostando":Q.bets[w.r]?`Apostaste ${BET} puntos por ${d[2+d.indexOf(Q.bets[w.r])]}`:`¿Quién gana? Toca a uno para apostar ${BET} puntos`}),el("div",{cls:"big3 small",id:"qt"}))}
