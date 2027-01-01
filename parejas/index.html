@@ -22,7 +22,7 @@ svg{display:block}.card{background:#fff;color:var(--ink);border-radius:22px;padd
 .net{display:flex;align-items:center;gap:8px;font-size:14px}.net::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffce3a;box-shadow:0 0 0 2px #0003}.net.ok::before{background:#3ddc84}
 /* Muñecos */
 .duo{width:100%;height:auto;overflow:visible}.duo .f{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite}.duo .f2{animation-delay:-1.3s}
-.duo.yes .f{animation:hop .5s ease-out 4 alternate}.duo.no .f1{animation:none;transform:rotate(-9deg)}.duo.no .f2{animation:none;transform:rotate(9deg)}
+.duo.yes .f,.duo.champ .f{animation:hop .42s ease-out infinite alternate}.duo.yes .f2,.duo.champ .f2{animation-delay:-.2s}.duo.no .f1{animation:none;transform:rotate(-8deg)}.duo.no .f2{animation:none;transform:rotate(8deg)}.duo.sleep .f{animation:snore 2.4s ease-in-out infinite alternate}.duo.write .f,.duo.bet .f{animation-duration:1.1s}
 @keyframes bob{50%{transform:scale(1.03,.96)}}@keyframes hop{to{transform:translateY(-14px)}}
 /* Pantalla común */
 .home{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;flex:1;width:100%;max-width:1240px;margin:auto}
@@ -46,7 +46,7 @@ svg{display:block}.card{background:#fff;color:var(--ink);border-radius:22px;padd
 /* Móvil */
 .ph{width:100%;max-width:480px;margin:auto;flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}.ph h1{font-size:36px}.ph h2{font-size:28px}.ph .duo{max-width:250px;margin:auto}
 label{display:grid;gap:6px;font-weight:700;font-size:15px}input{font:700 19px Inter,system-ui,sans-serif;width:100%;min-height:54px;border:2px solid var(--line);border-radius:13px;padding:8px 14px;color:var(--ink);background:#fff}
-.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.cols button{min-height:46px;padding:0;border-radius:12px;border:4px solid #fff}.cols button[aria-pressed=true]{outline:3px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cols button{min-height:64px;padding:5px;border-radius:14px;background:#f1eef4}.cols .duo,.pair .duo{max-width:84px;margin:auto}.cols .duo *{animation:none!important}.cols button[aria-pressed=true]{outline:3px solid var(--ink)}
 .opts{display:grid;gap:10px}.opts button{min-height:64px;font-size:18px;text-align:left;line-height:1.25;animation:pop .3s both}.opts.two button{min-height:110px;font-size:26px;text-align:center;overflow-wrap:anywhere}.opts.bet{grid-template-columns:1fr 1fr}.opts.bet button{text-align:center;font-size:28px;min-height:88px}
 .tag{align-self:flex-start;background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;font-size:16px}.dots{display:flex;gap:6px}.dots i{flex:1;height:7px;border-radius:9px;background:currentColor;opacity:.28}.dots i.on{opacity:1}
 .cover{text-align:center}.cover h1{font-size:46px;overflow-wrap:anywhere}.reacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.reacts button{font-size:30px;padding:0;min-height:64px}
@@ -59,6 +59,11 @@ label{display:grid;gap:6px;font-weight:700;font-size:15px}input{font:700 19px In
 .duo.think .pu{transform:translateY(-5px);animation:roll 1.7s ease-in-out infinite alternate}@keyframes roll{from{transform:translate(-5px,-5px)}to{transform:translate(4px,-5px)}}
 .duo.run .f{animation:run .34s ease-in-out infinite alternate}.duo.run .f2{animation-delay:-.17s}@keyframes run{from{transform:rotate(-5deg)}to{transform:translateY(-9px) rotate(6deg)}}
 .duo.shout .f{animation:shout .12s linear infinite alternate}@keyframes shout{from{transform:scale(1.04,1)}to{transform:scale(1,1.07) translateX(3px)}}
+.duo .pop{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1s ease-in-out infinite alternate}.duo path.pop{transform-box:view-box;transform-origin:110px 0;animation:none}@keyframes pulse{from{scale:.86}to{scale:1.1}}
+.duo .paw{transform-box:fill-box;transform-origin:50% 50%}.duo.idle .f1 .pl,.duo.idle .f2 .pr{animation:wave 1.1s ease-in-out infinite alternate}@keyframes wave{to{transform:translateY(-9px)}}.duo.run .paw{animation:wave .2s linear infinite alternate}.duo.run .pr{animation-delay:-.2s}.duo.yes .paw,.duo.champ .paw{animation:wave .25s ease-in-out infinite alternate}
+.duo .pen{animation:pen .28s linear infinite alternate}@keyframes pen{to{transform:translate(6px,-3px)}}.duo .phone{animation:pass 1.7s ease-in-out infinite alternate}@keyframes pass{0%,18%{transform:none}50%{transform:translate(38px,-22px) rotate(4deg)}82%,100%{transform:translate(76px,0)}}
+.duo .coin{animation:toss .55s ease-out infinite alternate}@keyframes toss{to{transform:translateY(-34px)}}.duo .wave{animation:flash .22s linear infinite alternate}@keyframes flash{from{opacity:.25}}.duo .sh{transform-box:fill-box;transform-origin:50% 0;animation:jaw .2s linear infinite alternate}.duo.sleep .sh{animation-duration:1.2s}@keyframes jaw{from{transform:scaleY(.72)}}
+.duo .drip{animation:drip 1.5s ease-in infinite}@keyframes drip{from{transform:translateY(-8px);opacity:0}30%{opacity:1}to{transform:translateY(20px);opacity:0}}.duo .zz{animation:zz 2.1s ease-in-out infinite both}@keyframes zz{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-12px)}}@keyframes snore{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scale(1.02,.96)}}
 /* Reloj y avance solo */
 .clock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font:700 26px/1 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}.track{display:block;height:12px;border-radius:99px;background:#0003;overflow:hidden}.track i{display:block;height:100%;border-radius:99px;background:currentColor;transform-origin:left;animation:shrink var(--t) linear both}@keyframes shrink{to{transform:scaleX(0)}}.clock.hurry span{animation:beat .5s infinite alternate}@keyframes beat{to{transform:scale(1.35)}}
 .auto{width:min(420px,70vw);margin:10px auto 0}.auto .track{height:8px}.paused .track i{animation-play-state:paused}
@@ -2422,7 +2427,59 @@ const KNOW=`¿Qué es lo primero que hace {} al despertar?|Mirar el móvil|Ir al
 ¿Qué hace {} cuando gana un juego?|Lo celebra a lo grande|Pide revancha para ganar otra vez|Consuela al resto|Dice que fue suerte
 ¿Qué hace {} cuando pierde un juego?|Pide la revancha|Dice que había trampa|Se ríe|Cambia de tema
 ¿Cómo manda {} los mensajes?|Audios largos|Textos cortos|Muchos emojis|Tarda horas en responder
-¿Qué parte de una boda disfruta más {}?|La ceremonia|La comida|El baile|Las conversaciones`;
+¿Qué parte de una boda disfruta más {}?|La ceremonia|La comida|El baile|Las conversaciones
+¿Qué haría {} si encuentra un billete de 50 euros en la calle?|Buscar al dueño|Guardarlo|Invitar a todos|Donarlo
+¿Qué le gusta más a {} de un hotel?|El desayuno|La cama|La piscina|Las vistas
+¿Cómo prefiere {} viajar?|En avión|En tren|En coche|En barco
+¿Qué hace {} en un viaje largo en coche?|Dormir|Cantar|Conversar|Preguntar cuánto falta
+¿Qué pide {} en el cine?|Palomitas saladas|Palomitas dulces|Solo una bebida|Lleva su propia comida
+¿Qué huevos prefiere {}?|Fritos|Revueltos|Cocidos|En tortilla
+¿Qué hace {} con la última porción de pizza?|Se la come sin preguntar|La ofrece por educación|La parte en dos|La guarda para mañana
+¿Cómo prefiere {} la habitación para dormir?|Totalmente a oscuras|Con algo de luz|Con la ventana abierta|Muy calentita
+¿Cuántas alarmas pone {} por la mañana?|Ninguna|Una|Dos o tres|Más de tres
+¿Qué hace {} cuando suena un número desconocido?|Contesta|No contesta|Busca el número|Se lo pasa a su pareja
+¿Qué hace {} con la ropa al llegar a casa?|La cuelga|La deja en una silla|La tira en la cama|Va directa a lavar
+¿Qué le sale mejor a {} en la cocina?|El arroz|La pasta|Los postres|Pedir comida
+¿Qué ingrediente quitaría {} de cualquier plato?|La cebolla|El ajo|El pimiento|Ninguno, come de todo
+¿Qué fruta elegiría {}?|Mango|Fresa|Plátano|Uva
+¿Qué hace {} si el plato del restaurante llega frío?|Lo devuelve|Se lo come igual|Se queja bajito|Le pide a su pareja que lo diga
+¿Qué tipo de turista es {}?|De museos|De comida|De compras|De naturaleza
+¿Qué es lo que más fotografía {} en un viaje?|Edificios|Comida|A su pareja|Paisajes
+¿Qué hace {} cuando llueve?|Se queda en casa|Sale igual|Protesta|Duerme mejor
+¿Qué prefiere {} en invierno?|Chocolate caliente|Sopa|Una manta|Que llegue el verano
+¿Qué le regalaría {} a un amigo?|Un libro|Algo de comer|Una tarjeta regalo|Lo decide el último día
+¿Qué haría {} en un karaoke?|Cantar la primera|Esperar que nadie le mire|Cantar a dúo|Grabar a los demás
+¿Qué baile elegiría {}?|Salsa|Vals|Reguetón|Solo mover los pies
+¿Qué juego prefiere {}?|Cartas|Juegos de mesa|Videojuegos|Juegos de adivinar
+¿Cómo juega {} a los juegos de mesa?|A ganar|A reírse|Inventando reglas|Mirando el móvil
+¿Qué lee más {}?|Novelas|Noticias|Mensajes|Recetas
+¿Qué guarda {} sin motivo?|Cajas|Cables|Ropa vieja|Bolsas
+¿Qué hace {} con un aparato nuevo?|Lee las instrucciones|Lo prueba todo|Pide ayuda|Lo deja en la caja
+¿Qué hace {} si algo se rompe en casa?|Lo arregla|Llama a alguien|Mira un vídeo|Espera a que se arregle solo
+¿Qué prefiere {} en un parque de diversiones?|La montaña rusa|La noria|Los coches de choque|Cuidar los bolsos
+¿Qué haría {} en un ascensor parado?|Mantener la calma|Gritar|Contar chistes|Tocar todos los botones
+¿Qué sentido del humor tiene {}?|Chistes malos|Ironía|Bromas pesadas|Se ríe de todo
+¿Cómo celebra {} su cumpleaños?|Fiesta grande|Cena tranquila|Viaje|Que nadie se entere
+¿Qué torta elegiría {}?|De chocolate|De zanahoria|De queso|Tres leches
+¿Qué haría {} si pudiera faltar mañana a sus obligaciones?|Dormir|Pasear|Viajar cerca|Adelantar tareas
+¿Qué color elige más {} para vestirse?|Negro|Blanco|Azul|Colores vivos
+¿Qué calzado prefiere {}?|Zapatillas deportivas|Zapatos elegantes|Sandalias|Pantuflas
+¿Cuánto tarda {} en la ducha?|Cinco minutos|Diez minutos|Veinte minutos|Se acaba el agua caliente
+¿Qué hace {} en la ducha?|Cantar|Pensar|Ir rápido|Planear el día
+¿Qué haría {} al ver a un famoso?|Pedir una foto|Disimular|Saludar como si nada|No reconocerlo
+¿En qué gastaría {} su último dinero del mes?|Comida rica|Ropa|Un plan con amigos|No lo gastaría
+¿Qué haría {} si su pareja se pierde en un mercado?|Llamarle|Esperar en la entrada|Aprovechar para comprar|Ponerse a buscar
+¿Qué le cuesta más decir a {}?|Lo siento|No|Te lo dije|Necesito ayuda
+¿Qué idioma le gustaría hablar a {}?|Francés|Italiano|Japonés|Polaco
+¿Qué haría {} en la nieve?|Un muñeco|Una guerra de bolas|Esquiar|Mirarla por la ventana
+¿Qué hace {} cuando tiene un resfriado?|Sigue como si nada|Pide mimos|Duerme todo el día|Busca los síntomas en internet
+¿Qué hace {} en un grupo de mensajes?|Habla mucho|Solo lee|Manda stickers|Lo tiene silenciado
+¿Qué prefiere {} para picar?|Papas fritas|Frutos secos|Galletas|Queso
+¿Cómo prefiere {} la carne?|Poco hecha|En su punto|Muy hecha|No come carne
+¿Qué personaje sería {} en una película?|El héroe|El gracioso|El sabio|El villano simpático
+¿Qué haría {} con un jardín enorme?|Poner una piscina|Plantar verduras|Hacer parrilladas|Llenarlo de flores
+¿Qué hace {} al recibir visitas?|Cocina de más|Limpia a última hora|Conversa sin parar|Busca una excusa
+¿Dónde deja {} siempre las llaves?|En su sitio|En un bolsillo|En la mesa|Nunca lo sabe`;
 const FINAL=`¿Cuál diría {} que es su mayor virtud?|La paciencia|El buen humor|La generosidad|La constancia
 ¿Qué sueño le gustaría cumplir a {}?|Dar la vuelta al mundo|Tener la casa ideal|Abrir un negocio propio|Aprender un arte o instrumento
 ¿Qué valora más {} en un amigo?|La lealtad|Que le haga reír|La sinceridad|Que esté siempre cerca
@@ -2434,7 +2491,29 @@ const FINAL=`¿Cuál diría {} que es su mayor virtud?|La paciencia|El buen humo
 ¿En qué se fijó primero {} cuando se conocieron?|La sonrisa|Los ojos|La voz|El sentido del humor
 ¿Qué recuerdo de la infancia guarda {} con más cariño?|Los juegos en la calle|La comida de casa|Los viajes en familia|Las fiestas y cumpleaños
 ¿Qué elegiría {} si pudiera tener más?|Tiempo|Dinero|Energía|Calma
-¿Qué le da más miedo a {}?|Las alturas|Los bichos|Hablar en público|La oscuridad`;
+¿Qué le da más miedo a {}?|Las alturas|Los bichos|Hablar en público|La oscuridad
+¿Qué momento de su historia juntos repetiría {}?|El día que se conocieron|Un viaje|La primera cita|Un día cualquiera en casa
+¿Qué defecto reconocería {} de sí?|La terquedad|La impaciencia|El desorden|Preocuparse demasiado
+¿Qué necesita {} en un día difícil?|Un abrazo|Estar a solas|Hablarlo|Algo rico de comer
+¿Cómo demuestra {} su cariño?|Con palabras|Con detalles|Con abrazos|Ayudando
+¿Qué le da más orgullo a {}?|Su familia|Su trabajo|Lo que ha superado|Sus amigos
+¿A quién llamaría {} primero con una gran noticia?|A su pareja|A su madre|A un hermano|A un amigo
+¿Qué decisión volvería a tomar {} sin dudar?|Con quién comparte su vida|Lo que estudió|Un viaje que hizo|Un cambio de ciudad
+¿Qué le quita el sueño a {}?|El trabajo|El dinero|La familia|Nada, duerme siempre
+¿Qué haría {} con un año libre?|Viajar|Estudiar algo nuevo|Estar con la familia|Crear un proyecto
+¿Qué quiere {} para su vejez?|Una casa tranquila|Viajar mucho|Una familia cerca|Seguir trabajando en lo que le gusta
+¿Qué cualidad le gustaría tener más a {}?|Paciencia|Valentía|Organización|Memoria
+¿Qué le hace reír siempre a {}?|Los vídeos de animales|Las caídas tontas|Su pareja|Los chistes malos
+¿Qué regalo no material le gustaría a {}?|Tiempo juntos|Una carta|Una sorpresa|Un día sin obligaciones
+¿Qué valora más {} en su pareja?|La confianza|El humor|El apoyo|La ternura
+¿Qué le gustaría que dijeran de {}?|Que es buena persona|Que es inteligente|Que es divertido estar a su lado|Que nunca se rinde
+¿Qué prefiere {} después de una discusión?|Hablar enseguida|Un rato de silencio|Un abrazo|Hacer una broma
+¿Qué miedo le gustaría vencer a {}?|Hablar en público|Las alturas|Los cambios|Equivocarse
+¿Qué hace que {} sienta que está en casa?|Un olor|Una comida|Una persona|Una canción
+¿Qué lugar de su infancia visitaría {} hoy?|La casa de los abuelos|El colegio|El parque del barrio|Un lugar de vacaciones
+¿Qué enseñaría {} a un niño?|A ser amable|A no rendirse|A disfrutar|A ser honesto
+¿Qué le cuesta más perdonar a {}?|Una mentira|Un olvido importante|Una falta de respeto|Casi nada, perdona rápido
+¿Qué tradición quiere conservar siempre {}?|Las comidas en familia|La Navidad|Los cumpleaños|Los viajes de verano`;
 const WHO=`¿Quién tarda más en arreglarse?
 ¿Quién se queda dormido antes viendo una película?
 ¿Quién cocina mejor?
@@ -2474,7 +2553,47 @@ const WHO=`¿Quién tarda más en arreglarse?
 ¿Quién sería mejor en un concurso de la tele?
 ¿Quién deja las luces encendidas?
 ¿Quién se pasa más rato con el móvil?
-¿Quién dio el primer paso?`;
+¿Quién dio el primer paso?
+¿Quién cuenta mejor los chistes?
+¿Quién se acaba antes la batería del móvil?
+¿Quién hace más listas?
+¿Quién toma más café?
+¿Quién abre la nevera sin saber qué busca?
+¿Quién compra cosas que luego no usa?
+¿Quién es más puntual?
+¿Quién estornuda más fuerte?
+¿Quién habla en sueños?
+¿Quién se queda con la manta?
+¿Quién se olvida de cumpleaños?
+¿Quién se quema más en la playa?
+¿Quién llora con las bodas?
+¿Quién le habla a los animales?
+¿Quién aprende idiomas más rápido?
+¿Quién se ríe de sus propios chistes?
+¿Quién empaca la maleta más grande?
+¿Quién se marea en los viajes?
+¿Quién pide siempre lo mismo en el restaurante?
+¿Quién se enfada cuando tiene hambre?
+¿Quién inventa palabras?
+¿Quién ganaría una carrera?
+¿Quién ganaría un pulso?
+¿Quién es más curioso?
+¿Quién se entera primero de los chismes?
+¿Quién guarda más fotos en el móvil?
+¿Quién deja la ropa por ahí?
+¿Quién tiene mejor memoria para las caras?
+¿Quién hace mejor el café?
+¿Quién se atreve con la comida más rara?
+¿Quién dice «cinco minutos» y tarda media hora?
+¿Quién se asusta más en una película de miedo?
+¿Quién da mejores consejos?
+¿Quién organiza los viajes?
+¿Quién limpia más rápido cuando vienen visitas?
+¿Quién es más romántico?
+¿Quién se sabe más canciones?
+¿Quién haría trampa en un juego de mesa?
+¿Quién se levanta a apagar la luz?
+¿Quién adoptaría diez mascotas?`;
 const FILL=`Nuestro lugar favorito es…
 La primera vez que nos vimos fue en…
 Nuestra canción es…
@@ -2510,7 +2629,41 @@ El año en que nos conocimos fue…
 Nos gustaría vivir un año en…
 La fiesta del año que más nos gusta es…
 La comida que pedimos cuando no queremos cocinar es…
-El plan perfecto para nuestro domingo es…`;
+El plan perfecto para nuestro domingo es…
+El mejor regalo que recibimos juntos fue…
+La canción que bailaríamos en una boda es…
+Lo primero que hacemos al llegar de un viaje es…
+El país que queremos conocer es…
+La comida peruana que más nos gusta es…
+Nuestro supermercado de siempre es…
+La bebida que más compartimos es…
+Lo que más nos hace reír es…
+Si tuviéramos un barco, se llamaría…
+El mueble que más usamos en casa es…
+Nuestra aplicación de móvil más usada es…
+La hora a la que solemos cenar es…
+El número de hijos ideal para nosotros es…
+Nuestro helado para compartir es de…
+La película que volveríamos a ver es…
+El electrodoméstico que más falta nos hace es…
+La ciudad más bonita que conocemos es…
+El olor que nos recuerda a casa es…
+El deporte que podríamos practicar juntos es…
+Nuestro dulce de Navidad favorito es…
+La flor que más nos gusta es…
+La palabra que mejor nos describe es…
+Si fuéramos una comida, seríamos…
+Lo que nunca puede faltar en nuestra maleta es…
+El vecino más famoso de nuestro edificio es…
+La pizza que siempre pedimos es de…
+Nuestro superpoder como pareja es…
+La última cosa que compramos para la casa fue…
+El mejor invento de la historia es…
+El animal que nunca tendríamos en casa es…
+La persona que nos presentó o nos unió fue…
+Nuestro transporte favorito para viajar es…
+El aniversario ideal sería en…
+La excusa que más usamos para no salir es…`;
 const SHOUT=`Una fruta
 Un color del arcoíris
 Un número del 1 al 5
@@ -2556,9 +2709,53 @@ Un número del 6 al 10
 Algo de color amarillo
 Algo que es muy frío
 Un insecto
-Algo que hay en una boda`;
+Algo que hay en una boda
+Algo que hay en una oficina
+Algo que hay en el colegio
+Un cubierto
+Algo que se come en el cine
+Un país de Sudamérica
+Un animal de la selva
+Algo de color rojo
+Algo de color verde
+Algo muy grande
+Algo muy pequeño
+Algo que vuela
+Algo que se corta
+Algo que pica
+Una parte del coche
+Un juguete
+Un cuento infantil
+Un utensilio de cocina
+Un tipo de pasta
+Una sopa
+Un queso
+Un fruto seco
+Algo que se pone en el pan
+Algo que hay en un parque
+Algo que hay en un hospital
+Algo que hay en el cielo
+Algo que se abre
+Algo que se pega
+Un color de ojos
+Una parte del cuerpo
+Un familiar
+Un saludo en otro idioma
+Una capital de Europa
+Un río
+Un animal lento
+Un animal rápido
+Algo que tiene ruedas
+Algo que se hace en vacaciones
+Algo que hay en un bolso
+Algo que se guarda en la nevera
+Una joya
+Algo que se usa cuando llueve
+Un baile
+Una figura geométrica
+Algo que se hace antes de dormir`;
 {
-const VER=2,LOCAL=location.hostname==="localhost",LIVE=LOCAL||/github\.io$/.test(location.hostname);
+const VER=3,LOCAL=location.hostname==="localhost",LIVE=LOCAL||/github\.io$/.test(location.hostname);
 const WEB="https://cbrm06.github.io/Juegos-CBRM/parejas/",BASE=LIVE?location.origin+location.pathname:WEB;
 const split=t=>t.split("\n").map(l=>{const[q,...o]=l.split("|");return{q,o}});
 const SETS=[split(KNOW),split(WHO),split(FILL),split(SHOUT),split(FINAL)];
@@ -2588,15 +2785,42 @@ const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i
 const near=(a,b)=>a===b||!/\d/.test(a+b)&&Math.min(a.length,b.length)>=5&&dist(a,b)<=(Math.min(a.length,b.length)>8?2:1);
 function same(a,b){const x=words(a),y=words(b);if(!x.length||!y.length)return a.trim()!==""&&a.trim()===b.trim();if(near(x.join(""),y.join("")))return true;const[s,l]=x.length<=y.length?[x,y]:[y,x];return s.some(w=>w.length>3)&&s.every(w=>l.some(v=>near(w,v)))}
 
-/* Muñecos: una pareja de dos colores que piensa, corre, grita, celebra o mira para otro lado */
+/* Muñecos propios: una especie por pareja, y una acción para cada momento del juego */
+const KIND=["zorros","pingüinos","ranas","gatos","llamas","conejos"],K="#1c1522";
 function duo(c,m="idle"){
- const[a,b]=COL[c]||COL[0],dx=m==="no"?-6:6;
- const eye=(x,y,d)=>m==="yes"?`<path d="M${x-8} ${y+2}q8-11 16 0" fill="none" stroke="#1c1522" stroke-width="4.5" stroke-linecap="round"/>`:`<g class="ey"><circle cx="${x}" cy="${y}" r="${m==="shout"?11:9.5}" fill="#fff"/><circle class="${m==="idle"||m==="think"||m==="run"?"pu":""}" cx="${x+d*(m==="think"?0:.75)}" cy="${y+1}" r="4.6" fill="#1c1522"/></g>`;
- const mouth=(x,y)=>m==="yes"?`<path d="M${x-13} ${y-3}h26q-2 17-13 17t-13-17z" fill="#1c1522"/><path d="M${x-6} ${y+9}q6-5 12 0-3 5-6 5t-6-5z" fill="#ff7d8e"/>`:m==="shout"?`<ellipse cx="${x}" cy="${y+8}" rx="13" ry="16" fill="#1c1522"/><ellipse cx="${x}" cy="${y+17}" rx="8" ry="6" fill="#ff7d8e"/>`:m==="no"?`<path d="M${x-10} ${y+4}q5-7 10 0t10 0" fill="none" stroke="#1c1522" stroke-width="4" stroke-linecap="round"/>`:m==="think"?`<path d="M${x-6} ${y+4}q7-5 13-2" fill="none" stroke="#1c1522" stroke-width="4" stroke-linecap="round"/>`:`<path d="M${x-9} ${y}q9 9 18 0" fill="none" stroke="#1c1522" stroke-width="4" stroke-linecap="round"/>`;
- return el("div",{html:`<svg class="duo ${m}" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="145" rx="100" ry="6" fill="#0000001f"/>
-<g class="f f1"><path d="M14 145C8 84 24 40 64 40s56 44 50 105z" fill="${a}"/><path d="M14 145c-3-30-1-56 9-76-1 40 14 66 50 76z" fill="#0000001c"/><path d="M52 42q-4-16 8-22M64 40q2-14 14-15" stroke="${a}" stroke-width="7" stroke-linecap="round" fill="none"/>${eye(54,80,dx)}${eye(82,80,dx)}${mouth(69,102)}</g>
-<g class="f f2"><path d="M108 145V72q0-46 48-46t48 46v73z" fill="${b}"/><path d="M204 145V72q0-20-9-32 2 72-46 105z" fill="#0000001c"/><path d="M128 42q10-30 30-24 22-2 28 24-28-14-58 0z" fill="${a}"/>${eye(138,72,-dx)}${eye(166,72,-dx)}${mouth(152,95)}</g></svg>`}).firstChild}
-$("bg").append(...["?","!","♥","?","★","?","♥","!","?"].map((t,i)=>el("b",{text:t,style:`left:${3+i*11}%;--t:${17+i*37%13}s;--d:-${i*23%19}s;--w:${i%2?-50:60}deg`})));
+ if(!COL[c])c=0;const[a,b]=COL[c],kd=KIND[c],shut=m==="yes"||m==="champ"||m==="sleep",dx=m==="no"?-6:6,roll=["idle","think","run","bet"].includes(m);
+ const one=(w,col,o)=>{// w 0: izquierda, redondo; 1: derecha, alto
+  const x=w?152:68,top=w?26:40,ey=(w?72:80)-(kd==="ranas"?24:0),d=w?-dx:dx,L=w?x-44:x-48,Rr=w?x+46:x+44,my=w?97:104;
+  const body=w?`<path d="M108 145V74q0-48 48-48t48 48v71z" fill="${col}"/>`:`<path d="M14 145C8 84 24 40 64 40s56 44 50 105z" fill="${col}"/>`;
+  const shade=w?`<path d="M204 145V74q0-20-9-32 2 72-46 103z" fill="#00000018"/>`:`<path d="M14 145c-3-30-1-56 9-76-1 40 14 66 50 76z" fill="#00000018"/>`;
+  const two=f=>f(-1)+f(1),tri=(s,h,q)=>`M${x+s*36} ${top+26}Q${x+s*(38)} ${top-h} ${x+s*30} ${top-h}Q${x+s*(14)} ${top-h*.45} ${x+s*6} ${top+8}z`;
+  const back={zorros:two(s=>`<path d="${tri(s,26)}" fill="${col}"/><path d="M${x+s*31} ${top+10}L${x+s*29} ${top-15}L${x+s*15} ${top+4}z" fill="${K}"/>`),
+   gatos:two(s=>`<path d="${tri(s,17)}" fill="${col}"/><path d="M${x+s*31} ${top+12}L${x+s*28} ${top-7}L${x+s*15} ${top+6}z" fill="#ffc6dc"/>`),
+   conejos:two(s=>`<g transform="rotate(${s*(w&&s>0?34:10)} ${x+s*18} ${top+8})"><ellipse cx="${x+s*18}" cy="${top-16}" rx="11" ry="31" fill="${col}"/><ellipse cx="${x+s*18}" cy="${top-14}" rx="5" ry="21" fill="#fff8"/></g>`),
+   llamas:two(s=>`<path d="M${x+s*13} ${top+10}Q${x+s*12} ${top-26} ${x+s*25} ${top-29}Q${x+s*37} ${top-10} ${x+s*29} ${top+14}z" fill="${col}"/>`),
+   ranas:two(s=>`<circle cx="${x+s*20}" cy="${ey}" r="18" fill="${col}"/>`),
+   pingüinos:`<path d="M${x-3} ${top+4}q-9-17 3-21 1 9 10 7-7 4-5 14z" fill="${col}"/>`}[kd];
+  const face={zorros:`<path d="M${x-36} ${ey+14}Q${x-16} ${ey+4} ${x} ${ey+16}Q${x+16} ${ey+4} ${x+36} ${ey+14}Q${x+28} ${my+22} ${x} ${my+24}Q${x-28} ${my+22} ${x-36} ${ey+14}z" fill="#fff"/><ellipse cx="${x}" cy="${my-10}" rx="6" ry="4.5" fill="${K}"/>`,
+   gatos:`<path d="M${x-44} ${my-9}l17 4M${x-43} ${my+4}l16-2M${x+44} ${my-9}l-17 4M${x+43} ${my+4}l-16-2" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/><path d="M${x-5} ${my-13}h10l-5 6z" fill="#d6336c"/><path d="M${x-11} ${top+5}v11M${x} ${top+3}v14M${x+11} ${top+5}v11" stroke="#0000002e" stroke-width="5" stroke-linecap="round"/>`,
+   conejos:`<path d="M${x-5} ${my-12}h10l-5 6z" fill="#8f1d52"/><circle cx="${x-27}" cy="${my-3}" r="7" fill="#fff6"/><circle cx="${x+27}" cy="${my-3}" r="7" fill="#fff6"/>`,
+   llamas:`<ellipse cx="${x}" cy="${my}" rx="25" ry="20" fill="#fff3dc"/><path d="M${x-5} ${my-12}q5 5 10 0" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#fff3dc"><circle cx="${x-15}" cy="${top+7}" r="11"/><circle cx="${x}" cy="${top}" r="13"/><circle cx="${x+15}" cy="${top+7}" r="11"/></g>`,
+   ranas:`<circle cx="${x-28}" cy="${my-10}" r="7" fill="#ff8fa066"/><circle cx="${x+28}" cy="${my-10}" r="7" fill="#ff8fa066"/><circle cx="${x-4}" cy="${my-22}" r="2" fill="${K}"/><circle cx="${x+4}" cy="${my-22}" r="2" fill="${K}"/>`,
+   pingüinos:`<path d="M${x} ${ey-10}C${x-14} ${ey-26} ${x-38} ${ey-14} ${x-33} ${ey+12}Q${x-38} 145 ${x-20} 145H${x+20}Q${x+38} 145 ${x+33} ${ey+12}C${x+38} ${ey-14} ${x+14} ${ey-26} ${x} ${ey-10}z" fill="#fff"/><path d="M${x-8} ${my-14}h16l-8 9z" fill="#f4a21c"/>`}[kd];
+  const ex=kd==="ranas"?20:14,eyes=two(s=>{const X=x+s*ex;return shut?`<path d="M${X-8} ${ey+2}q8${m==="sleep"?" 9":"-11"} 16 0" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`:`<g class="ey"><circle cx="${X}" cy="${ey}" r="${m==="shout"?11.5:10}" fill="#fff" stroke="#0000001f" stroke-width="1.5"/><circle class="${roll?"pu":""}" cx="${X+d*(m==="think"||m==="write"?0:.75)}" cy="${ey+(m==="write"?4:1)}" r="5" fill="${K}"/><circle cx="${X+d*(m==="think"||m==="write"?0:.75)+1.6}" cy="${ey-1+(m==="write"?4:0)}" r="1.5" fill="#fff"/></g>`});
+  const M=my+(kd==="llamas"?3:0),mouth=m==="yes"||m==="champ"?`<path d="M${x-12} ${M-2}h24q-2 16-12 16t-12-16z" fill="${K}"/><path d="M${x-6} ${M+9}q6-5 12 0-3 5-6 5t-6-5z" fill="#ff7d8e"/>`:m==="shout"?`<g class="sh"><ellipse cx="${x}" cy="${M+9}" rx="12" ry="14" fill="${K}"/><ellipse cx="${x}" cy="${M+17}" rx="7" ry="5" fill="#ff7d8e"/></g>`:m==="no"?`<path d="M${x-10} ${M+4}q5-7 10 0t10 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`:m==="think"||m==="write"?`<path d="M${x-6} ${M+3}q7-5 13-2" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`:m==="sleep"?`<ellipse class="sh" cx="${x}" cy="${M+4}" rx="5" ry="6" fill="${K}"/>`:`<path d="M${x-9} ${M}q9 9 18 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
+  const up=m==="yes"||m==="champ"||m==="shout",inS=w?-1:1,py=up?my-14:my+24;
+  const paw=s=>{const inner=s===inS,X=x+s*(up?46:m==="think"&&!inner?12:m==="write"&&inner?16:34),Y=m==="think"&&!inner?my+17:m==="pass"&&inner?my+10:py;return`<ellipse class="paw p${s<0?"l":"r"}" cx="${X}" cy="${Y}" rx="10" ry="${up?14:11}" fill="${col}" stroke="#00000026" stroke-width="2.5"/>`};
+  return`<g class="f f${w+1}">${back}${body}${shade}${face}${eyes}${mouth}${paw(-1)}${paw(1)}${m==="write"?`<g class="pen"><path d="M${x+inS*16-3} ${my+20}l20-24 7 6-20 24-9 3z" fill="#ffce3a" stroke="${K}" stroke-width="2"/></g>`:""}${m==="champ"?`<path d="M${x-22} ${top-(kd==="ranas"?0:2)}l-4-24 14 10 12-15 12 15 14-10-4 24z" fill="#ffce3a" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`:""}</g>`};
+ const heart=(x,y,s,i)=>`<path class="pop" style="animation-delay:-${i*.5}s" transform="translate(${x} ${y}) scale(${s})" d="M0 9C-16-2-9-13 0-5 9-13 16-2 0 9z" fill="#ff5d7a" stroke="#fff" stroke-width="1.5"/>`;
+ const extra={think:`<g class="pop"><circle cx="112" cy="-6" r="17" fill="#fff"/><circle cx="110" cy="18" r="5" fill="#fff"/><text x="112" y="2" text-anchor="middle" font-family="Sora,system-ui" font-weight="700" font-size="24" fill="${K}">?</text></g>`,
+  yes:heart(110,10,1.3,0)+heart(88,-8,.8,1)+heart(134,-14,.9,2),champ:heart(110,6,1.2,0)+heart(20,14,.9,1)+heart(206,4,.9,2),
+  no:`<path class="drip" d="M104 22q-9 13 0 17 9-4 0-17z" fill="#8fd6ff" stroke="#fff" stroke-width="1.5"/><path class="drip" style="animation-delay:-.8s" d="M212 40q-8 12 0 15 8-3 0-15z" fill="#8fd6ff" stroke="#fff" stroke-width="1.5"/>`,
+  sleep:["z","z","Z"].map((z,i)=>`<text class="zz" style="animation-delay:${i*.7}s" x="${104+i*12}" y="${22-i*15}" font-family="Sora,system-ui" font-weight="700" font-size="${17+i*6}" fill="#fff" stroke="${K}" stroke-width="3" paint-order="stroke">${z}</text>`).join(""),
+  pass:`<g class="phone"><rect x="60" y="98" width="24" height="40" rx="5" fill="${K}" stroke="#fff" stroke-width="2"/><rect x="64" y="103" width="16" height="27" rx="2" fill="#8fd6ff"/></g>`,
+  bet:[0,1,2].map(i=>`<g class="coin" style="animation-delay:-${i*.3}s"><circle cx="${84+i*26}" cy="118" r="12" fill="#ffce3a" stroke="#b97a00" stroke-width="2.5"/><path d="M${84+i*26} 111v14" stroke="#b97a00" stroke-width="3" stroke-linecap="round"/></g>`).join(""),
+  shout:`<g class="wave" stroke="#ffce3a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M8 62L-6 54M4 82H-12M212 50l14-8M216 70h16M110 20V2M94 24L86 10M126 24l8-14"/></g>`}[m]||"";
+ return el("div",{html:`<svg class="duo ${m}" viewBox="0 -30 220 180" aria-hidden="true"><ellipse cx="110" cy="145" rx="100" ry="6" fill="#0000001f"/>${one(0,a)}${one(1,b)}${extra}</svg>`}).firstChild}
+$("bg").append(...["♥","?","♥","!","♥","★","♥","?","♥"].map((t,i)=>el("b",{text:t,style:`left:${3+i*11}%;--t:${17+i*37%13}s;--d:-${i*23%19}s;--w:${i%2?-50:60}deg`})));
 
 /* Sonido y confeti */
 let mute=!!mem.get("parejas-mute"),au=null;
@@ -2692,9 +2916,10 @@ function hearH(m,fast){
  else if(m.t==="v"&&p&&H.ph==="shout"&&H.s===2&&m.g===gid()&&m.k===H.k&&(H.P.length===1||item()[1]!==p.id))verdict(m.v===1?1:0);
  else if(m.t==="e"&&p&&REACT.includes(m.e)&&!seenE.has(m.x)){seenE.add(m.x);if(seenE.size>200)seenE.clear();if(document.querySelectorAll(".fly").length<12){const d=el("div",{cls:"fly",text:m.e,style:`left:${8+Math.random()*80}%`});document.body.append(d);setTimeout(()=>d.remove(),2400)}}}
 function pick(r,n){
- const S=SETS[r],old=H.seen[r]||(H.seen[r]=[]);let free=S.map((_,i)=>i).filter(i=>!old.includes(i));
- if(free.length<n){H.seen[r]=old.slice(-n);free=S.map((_,i)=>i).filter(i=>!H.seen[r].includes(i))}
- const q=shuf(free).slice(0,n);H.seen[r].push(...q);const f=Math.random()<.5?0:1;return q.map((i,k)=>[i,(k+f)%2])}
+ const S=SETS[r],old=H.seen[r]||(H.seen[r]=[]),free=shuf(S.map((_,i)=>i).filter(i=>!old.includes(i)));
+ // Primero lo que nunca ha salido en este iPad; al agotarse, lo que salió hace más tiempo
+ const q=free.slice(0,n);while(q.length<n&&old.length)q.push(old.shift());old.push(...q);
+ const f=Math.random()<.5?0:1;return q.map((i,k)=>[i,(k+f)%2])}
 const fresh=()=>H.P.forEach(p=>{p.part=null;p.pr=0;p.who=0;p.st=""});
 function toIntro(r){clearT();hush=false;H.P.forEach(p=>p.prev=total(p));H.r=r;H.ph="intro";H.k=H.s=0;H.it=[];fresh();snd("drum");push()}
 function toPlay(){clearT();fresh();H.k=H.s=0;const n=R().c[H.len];
@@ -2734,11 +2959,11 @@ const rank=()=>H.P.map(p=>({p,t:total(p)})).sort((a,b)=>b.t-a.t);
 const ask=q=>q.replaceAll("{}","tu pareja");
 const optText=(p,r,q,v)=>r===TEXT?v||"(en blanco)":v<0?"No le dio tiempo":r===1?(v?p.b:p.a):SETS[r][q].o[v];
 // Comentarios en vivo mientras responden
-const LINES={cover:["Cambio de manos, ¡sin mirar!","Pásale el móvil a {}","¡{}, te toca!"],bet:["¿Apostamos todo?","Negociando…","Uno quiere 200, el otro no"],q:["{} se rasca la cabeza","Tic, tac, {}…","{} lo tiene clarísimo","A {} le sudan las manos","{} mira al techo","¡Vamos, {}!","{}, ¡no pidas pistas!","{} sonríe… sospechoso"],done:["¡Ya estamos!","¿Por qué tardan tanto?","Nosotros, tan tranquilos","¡A ver esos resultados!"],"":["¿Dónde está el móvil?","Preparándose…"]};
+const LINES={cover:["Cambio de manos, ¡sin mirar!","Pásale el móvil a {}","¡{}, te toca!"],bet:["¿Apostamos todo?","Negociando…","Uno quiere 200, el otro no"],q:["{} se rasca la cabeza","Tic, tac, {}…","{} lo tiene clarísimo","A {} le sudan las manos","{} mira al techo","¡Vamos, {}!","{}, ¡no pidas pistas!","{} sonríe… sospechoso"],done:["¡Ya estamos!","Zzz… ¿falta mucho?","Nos echamos una siesta","¡A ver esos resultados!"],"":["¿Dónde está el móvil?","Preparándose…"]};
 function paintW(p,talk){
  const e=$("run-"+p.id);if(!e)return;const d=!!p.ans[gid()],st=d?"done":p.st||"";
  e.style.setProperty("--p",d?1:(p.pr||0)*.92);e.toggleAttribute("data-far",d||(p.pr||0)>.55);
- const md=d?"yes":st==="cover"?"run":"think";if(e.dataset.m!==md){e.dataset.m=md;e.querySelector(".duo").replaceWith(duo(p.c,md))}
+ const md=d?H.P.every(x=>x.ans[gid()])?"yes":"sleep":st==="cover"?"pass":st==="bet"?"bet":st==="q"?H.r===TEXT?"write":"think":"idle";if(e.dataset.m!==md){e.dataset.m=md;e.querySelector(".duo").replaceWith(duo(p.c,md))}
  if(talk||e.dataset.st!==st+p.who){e.dataset.st=st+p.who;e.querySelector(".bub").replaceWith(el("div",{cls:"bub pp",text:any(LINES[st]||LINES[""]).replaceAll("{}",p.who?p.b:p.a)}))}}
 let beatN=0;
 setInterval(()=>{if(!H||H.ph!=="play"||!AT)return;const l=Math.max(0,Math.ceil((AT.id?AT.end-Date.now():AT.left)/1000)),c=$("tick");if(c&&c.textContent!==l+""){c.textContent=l;c.classList.toggle("hurry",l<=15);if(l<=10&&AT.id)snd("tick")}},250);
@@ -2760,7 +2985,7 @@ function drawH(){
     el("div",{cls:"seg",role:"group","aria-label":"Duración"},["Corta","Normal","Larga"].map((t,i)=>el("button",{text:t,"aria-pressed":H.len===i,on:()=>{H.len=i;push()}}))),
     el("button",{cls:"go",text:H.P.length>1?`Empezar con ${H.P.length} parejas`:ok?"Empezar con 1 pareja":"Esperando parejas",disabled:ok?undefined:"",on:()=>toIntro(0)}),netEl)))}
  else if(H.ph==="intro"){
-  app.append(el("div",{cls:"stage"},el("p",{cls:"lead",text:`Ronda ${H.r+1} de ${ROUNDS.length}`}),el("h1",{cls:"question",text:R().n}),el("p",{cls:"lead",text:R().d}),el("div",{style:"display:flex;gap:20px;justify-content:center"},H.P.map(p=>el("div",{style:"width:min(22vw,190px)"},duo(p.c,H.r===SHOUTR?"shout":"run")))),H.r!==BET?el("p",{cls:"tag",style:"align-self:center",text:`${R().p} puntos por acierto`}):null),ctl("Empezar ya",quit()))}
+  app.append(el("div",{cls:"stage"},el("p",{cls:"lead",text:`Ronda ${H.r+1} de ${ROUNDS.length}`}),el("h1",{cls:"question",text:R().n}),el("p",{cls:"lead",text:R().d}),el("div",{style:"display:flex;gap:20px;justify-content:center"},H.P.map(p=>el("div",{style:"width:min(22vw,190px)"},duo(p.c,["think","pass","write","shout","bet"][H.r])))),H.r!==BET?el("p",{cls:"tag",style:"align-self:center",text:`${R().p} puntos por acierto`}):null),ctl("Empezar ya",quit()))}
  else if(H.ph==="play"){
   app.append(el("div",{cls:"stage"},el("div",{style:"display:flex;align-items:center;gap:24px;justify-content:center"},el("h2",{text:"¡A los móviles!"}),el("span",{cls:"tick",id:"tick"})),el("div",{cls:"race"+(H.P.length>3?" many":"")},H.P.map(p=>el("div",{cls:"lane"},el("h3",{text:two(p)}),el("div",{cls:"goal"}),el("div",{cls:"runner",id:"run-"+p.id,"data-m":"think",style:"--p:0"},el("div",{cls:"bub",text:"¡Allá vamos!"}),duo(p.c,"think")))))),ctl("Seguir sin esperar",quit()));H.P.forEach(p=>paintW(p))}
  else if(H.ph==="reveal"){
@@ -2787,10 +3012,10 @@ function drawH(){
   const L=rank(),tie=L.length>1&&L[0].t===L[1].t,top=L.filter(x=>x.t===L[0]?.t);
   const pct=p=>{let a=0,n=0;for(let r=0;r<ROUNDS.length;r++)for(let k=0;k<ROUNDS[r].c[H.len];k++){const h=hitOf(p,r,k);if(h>=0){n++;a+=h}}return n?Math.round(a/n*100):0};
   const say=x=>x>=80?"Se leen la mente":x>=60?"Equipo de primera":x>=40?"Aún se guardan sorpresas":"Ya tienen tema para la sobremesa";
-  app.append(el("div",{cls:"stage"},L.length>1?el("p",{cls:"lead",text:tie?"¡Empate!":"La pareja que mejor se conoce"}):null,el("h1",{cls:"question",text:top.map(x=>two(x.p)).join(" · ")||"Fin"}),el("div",{style:"width:min(60vw,30vh,300px)"},duo(L[0]?.p.c??0,"yes")),bars(L,Math.max(1,...L.map(x=>x.t)),p=>`${pct(p)} % de coincidencias. ${say(pct(p))}.`)),el("div",{cls:"foot"},el("button",{cls:"go",text:"Otra partida",on:again})));
+  app.append(el("div",{cls:"stage"},L.length>1?el("p",{cls:"lead",text:tie?"¡Empate!":"La pareja que mejor se conoce"}):null,el("h1",{cls:"question",text:top.map(x=>two(x.p)).join(" · ")||"Fin"}),el("div",{style:"width:min(60vw,30vh,300px)"},duo(L[0]?.p.c??0,"champ")),bars(L,Math.max(1,...L.map(x=>x.t)),p=>`${pct(p)} % de coincidencias. ${say(pct(p))}.`)),el("div",{cls:"foot"},el("button",{cls:"go",text:"Otra partida",on:again})));
   [1500,3200,5000].forEach(t=>later(()=>fx(90),t))}
  paintNet();sched()}
-const bars=(L,mx,sub)=>el("div",{cls:"bars"},L.map(({p,t},i)=>{const g=t-(p.prev||0);return el("div",{cls:"barr"},duo(p.c,i?"idle":"yes"),el("div",{},el("p",{cls:"t"},el("span",{text:two(p)}),el("span",{text:t+(!sub&&g?` (${g>0?"+":"−"}${Math.abs(g)})`:"")})),el("i",{},el("u",{style:`width:${Math.max(3,t/mx*100)}%`})),sub?el("p",{style:"margin-top:6px",text:sub(p)}):null))}));
+const bars=(L,mx,sub)=>el("div",{cls:"bars"},L.map(({p,t},i)=>{const g=t-(p.prev||0);return el("div",{cls:"barr"},duo(p.c,sub?i?"yes":"champ":i?"run":"yes"),el("div",{},el("p",{cls:"t"},el("span",{text:two(p)}),el("span",{text:t+(!sub&&g?` (${g>0?"+":"−"}${Math.abs(g)})`:"")})),el("i",{},el("u",{style:`width:${Math.max(3,t/mx*100)}%`})),sub?el("p",{style:"margin-top:6px",text:sub(p)}):null))}));
 function startHost(old){
  H=old||{h:rid(6),n:0,code:rid(6),g:1,ph:"lobby",r:0,k:0,s:0,len:1,it:[],P:[],seen:mem.get("parejas-host2")?.seen||{}};
  // Al recargar, el reloj de la ronda sigue donde iba, con un mínimo para terminar
@@ -2839,16 +3064,16 @@ function drawM(){
  if(!p){
   const a=el("input",{id:"na",maxlength:14,autocomplete:"off",placeholder:"Nombre"}),b=el("input",{id:"nb",maxlength:14,autocomplete:"off",placeholder:"Nombre"}),er=el("p",{cls:"err",hidden:""});a.value=keepForm?keepForm[0]:M.a||"";b.value=keepForm?keepForm[1]:M.b||"";
   const go=()=>{const x=clean(a.value),y=clean(b.value);if(!x||!y||x.toLowerCase()===y.toLowerCase()){er.hidden=false;er.textContent=!x||!y?"Escriban los dos nombres.":"Usen dos nombres distintos.";return}M.a=x;M.b=y;M.want=true;tries=0;saveM();drawM();tickM();awake()};
-  box.append(duo(M.c),el("h1",{cls:"c",text:"¿Quiénes son?"}),el("div",{cls:"card stack"},el("label",{},"Una persona",a),el("label",{},"Su pareja",b),el("div",{cls:"cols",role:"group","aria-label":"Color de la pareja"},COL.map((c,i)=>el("button",{style:`background:${c[0]}`,"aria-label":c[2],"aria-pressed":M.c===i,on:()=>{M.c=i;drawM()}}))),er,el("button",{cls:"go",text:"Entrar",on:go})));return}
+  box.append(el("h1",{cls:"c",text:"¿Quiénes son?"}),el("div",{cls:"card stack"},el("label",{},"Una persona",a),el("label",{},"Su pareja",b),el("p",{style:"font-weight:700;font-size:15px",text:"Elijan sus animalitos"}),el("div",{cls:"cols",role:"group","aria-label":"Animalitos de la pareja"},COL.map((c,i)=>el("button",{"aria-label":c[2]+", "+KIND[i],"aria-pressed":M.c===i,on:()=>{M.c=i;drawM()}},duo(i)))),er,el("button",{cls:"go",text:"Entrar",on:go})));return}
  const it=Z.it&&Z.it[W?.i],nm=[p.a,p.b];
- if(Z.ph==="lobby")box.append(duo(p.c,"yes"),el("h1",{cls:"c",text:"¡Ya están dentro!"}),el("p",{cls:"c",text:"La partida empieza desde la pantalla común."}),reacts(),stale,el("button",{cls:"q",text:"Cambiar nombres o color",on:()=>{send({t:"bye",id:M.id});Z.P=Z.P.filter(x=>x!==p);drawM()}}));
- else if(Z.ph==="intro")box.append(duo(p.c,"run"),el("h1",{cls:"c",text:ROUNDS[Z.r].n}),el("p",{cls:"c",text:ROUNDS[Z.r].d}),stale);
+ if(Z.ph==="lobby")box.append(duo(p.c,"yes"),el("h1",{cls:"c",text:"¡Ya están dentro!"}),el("p",{cls:"c",text:"La partida empieza desde la pantalla común."}),reacts(),stale,el("button",{cls:"q",text:"Cambiar nombres o animalitos",on:()=>{send({t:"bye",id:M.id});Z.P=Z.P.filter(x=>x!==p);drawM()}}));
+ else if(Z.ph==="intro")box.append(duo(p.c,["think","pass","write","shout","bet"][Z.r]),el("h1",{cls:"c",text:ROUNDS[Z.r].n}),el("p",{cls:"c",text:ROUNDS[Z.r].d}),stale);
  else if(Z.ph==="play"){
   const S=SETS[Z.r],who=nm[W.w],other=nm[1-W.w];
   if(p.d||W.st==="done")box.append(duo(p.c,"yes"),el("h1",{cls:"c",text:"¡Listos!"}),el("p",{cls:"c",text:p.d?"Miren la pantalla común y metan presión a los demás:":"Enviando sus respuestas…"}),reacts(),stale);
   else if(W.st==="bet"){const go=b=>{clearInterval(qt);W.end=0;W.bet=b;W.st="cover";saveW();drawM();say()};
    box.append(clock(BETT,()=>go(0)),el("h1",{text:"¿Cuánto apuestan?"}),el("p",{text:`Vienen dos preguntas: una sobre ${p.a} y otra sobre ${p.b}. Cada acierto suma la apuesta; cada fallo la resta. Tienen ${p.t} puntos.`}),el("div",{cls:"opts bet"},BETS.map(b=>el("button",{text:b,on:()=>go(b)}))))}
-  else if(W.st==="cover")box.append(el("div",{cls:"cover stack"},duo(p.c,"run"),el("p",{text:W.turn?"¡Rápido! Pásale el móvil a":"Empieza"}),el("h1",{text:who}),el("p",{text:other+", no mires la pantalla."}),el("p",{text:`${ROUNDS[Z.r].t} segundos por pregunta. El reloj empieza al tocar.`}),el("button",{cls:"go",text:"Soy "+who,on:()=>{W.st="q";W.i=0;W.end=0;W.A[W.w]=[];saveW();drawM();say()}})));
+  else if(W.st==="cover")box.append(el("div",{cls:"cover stack"},duo(p.c,"pass"),el("p",{text:W.turn?"¡Rápido! Pásale el móvil a":"Empieza"}),el("h1",{text:who}),el("p",{text:other+", no mires la pantalla."}),el("p",{text:`${ROUNDS[Z.r].t} segundos por pregunta. El reloj empieza al tocar.`}),el("button",{cls:"go",text:"Soy "+who,on:()=>{W.st="q";W.i=0;W.end=0;W.A[W.w]=[];saveW();drawM();say()}})));
   else if(it){
    const[q,sub]=it,Q=S[q],own=sub===W.w,dots=el("div",{cls:"dots","aria-hidden":"true"},Z.it.map((_,j)=>el("i",{cls:j<=W.i?"on":""})));
    if(Z.r===TEXT){
@@ -2865,7 +3090,7 @@ function drawM(){
   else if(mine)box.append(duo(p.c,Z.s===3?p.m?"yes":"no":"shout"),el("h1",{cls:"c",text:Z.s===3?p.m?"¡Telepatía pura!":"Esta vez no":"¡Les toca!"}),el("p",{cls:"c",text:Z.s===3?p.t+" puntos":"Dejen el móvil y miren el iPad. Cuando diga ¡YA!, griten los dos a la vez."}),stale);
   else box.append(duo(p.c),el("h1",{cls:"c",text:Z.s===3?"Siguiente…":"Oído atento"}),el("p",{cls:"c",text:t?"Juegan "+two(t)+". Ustedes serán el jurado.":""}),reacts(),stale)}
  else if(Z.ph==="reveal")box.append(duo(p.c,p.m==null?"think":p.m===1?"yes":"no"),el("h1",{cls:"c",text:p.m==null?"Miren la pantalla":p.m===1?"¡Coinciden!":p.m===0?"Esta vez no":"Sin respuesta"}),el("p",{cls:"big",text:p.t}),el("p",{cls:"c",text:"puntos"}),reacts(),stale);
- else{const L=Z.P,pos=L.filter(x=>x.t>p.t).length+1;box.append(duo(p.c,pos===1?"yes":"idle"),el("h1",{cls:"c",text:Z.ph==="end"?(L.length>1&&pos===1?"¡Han ganado!":"¡Buena partida!"):"Van en el puesto "+pos}),el("p",{cls:"big",text:p.t}),el("p",{cls:"c",text:"puntos"}),reacts(),stale)}
+ else{const L=Z.P,pos=L.filter(x=>x.t>p.t).length+1;box.append(duo(p.c,pos===1?Z.ph==="end"?"champ":"yes":"run"),el("h1",{cls:"c",text:Z.ph==="end"?(L.length>1&&pos===1?"¡Han ganado!":"¡Buena partida!"):"Van en el puesto "+pos}),el("p",{cls:"big",text:p.t}),el("p",{cls:"c",text:"puntos"}),reacts(),stale)}
  }
 const reacts=()=>el("div",{cls:"reacts"},REACT.map(e=>el("button",{text:e,"aria-label":"Enviar "+e,on:()=>{send({t:"e",id:M.id,e,x:rid(8)});buzz(20)}})));
 function codeForm(){
